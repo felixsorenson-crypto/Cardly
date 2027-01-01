@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -21,643 +20,146 @@
   --green:#70d6a0;
   --red:#ff7777;
 }
-
 * { box-sizing:border-box; }
-
 body {
-  margin:0;
-  min-height:100vh;
-  background:
-    radial-gradient(ellipse at 50% -20%,#29213e 0%,transparent 55%),
-    var(--bg);
+  margin:0; min-height:100vh;
+  background:radial-gradient(ellipse at 50% -20%,#29213e 0%,transparent 55%),var(--bg);
   color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-
-button,input { font:inherit; }
+button,input,select { font:inherit; }
 button { cursor:pointer; transition:.18s ease; }
 button:disabled { cursor:not-allowed; opacity:.4; }
-
-.app {
-  width:100%;
-  max-width:900px;
-  margin:auto;
-  padding:22px 18px 60px;
-}
-
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:35px;
-}
-
-.logo {
-  font-size:26px;
-  font-weight:850;
-  letter-spacing:-1.3px;
-}
-
+.app { width:100%; max-width:900px; margin:auto; padding:22px 18px 60px; }
+header { display:flex; justify-content:space-between; align-items:center; margin-bottom:35px; }
+.logo { font-size:26px; font-weight:850; letter-spacing:-1.3px; }
 .logo span { color:var(--accent); }
-
-.tagline {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:2px;
-}
-
-.status {
-  color:var(--green);
-  font-size:12px;
-  display:flex;
-  align-items:center;
-  gap:7px;
-}
-
-.dot {
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--green);
-}
-
+.tagline { color:var(--muted); font-size:12px; margin-top:2px; }
+.status { color:var(--green); font-size:12px; display:flex; align-items:center; gap:7px; }
+.dot { width:7px; height:7px; border-radius:50%; background:var(--green); }
 .screen { display:none; }
 .screen.active { display:block; }
-
-.eyebrow {
-  color:var(--accent);
-  text-transform:uppercase;
-  font-size:11px;
-  font-weight:750;
-  letter-spacing:1.5px;
-  margin-bottom:12px;
+.eyebrow { color:var(--accent); text-transform:uppercase; font-size:11px; font-weight:750; letter-spacing:1.5px; margin-bottom:12px; }
+h1 { font-size:clamp(30px,7vw,43px); letter-spacing:-1.8px; line-height:1.08; margin:0 0 12px; }
+h2 { font-size:22px; letter-spacing:-.5px; margin:0 0 8px; }
+.subtitle { color:var(--muted); line-height:1.55; margin:0 0 25px; font-size:14px; }
+.panel { background:rgba(25,27,35,.94); border:1px solid var(--border); border-radius:19px; padding:22px; margin-bottom:15px; }
+.panel h3 { font-size:16px; margin:0 0 7px; }
+.panel p { color:var(--muted); font-size:13px; line-height:1.5; margin:0 0 18px; }
+label { display:block; font-size:12px; color:var(--muted); margin:15px 0 7px; }
+input,select {
+  width:100%; background:#11131a; border:1px solid var(--border);
+  border-radius:11px; padding:14px; color:white; outline:none;
 }
-
-h1 {
-  font-size:clamp(30px,7vw,43px);
-  letter-spacing:-1.8px;
-  line-height:1.08;
-  margin:0 0 12px;
-}
-
-h2 {
-  font-size:22px;
-  letter-spacing:-.5px;
-  margin:0 0 8px;
-}
-
-.subtitle {
-  color:var(--muted);
-  line-height:1.55;
-  margin:0 0 25px;
-  font-size:14px;
-}
-
-.panel {
-  background:rgba(25,27,35,.94);
-  border:1px solid var(--border);
-  border-radius:19px;
-  padding:22px;
-  margin-bottom:15px;
-}
-
-.panel h3 {
-  font-size:16px;
-  margin:0 0 7px;
-}
-
-.panel p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.5;
-  margin:0 0 18px;
-}
-
-label {
-  display:block;
-  font-size:12px;
-  color:var(--muted);
-  margin:15px 0 7px;
-}
-
-input {
-  width:100%;
-  background:#11131a;
-  border:1px solid var(--border);
-  border-radius:11px;
-  padding:14px;
-  color:white;
-  outline:none;
-}
-
-input:focus { border-color:var(--accent); }
-
+input:focus,select:focus { border-color:var(--accent); }
+select { appearance:auto; }
 .button {
-  width:100%;
-  padding:14px 17px;
-  border-radius:11px;
-  background:var(--accent);
-  color:#15111f;
-  font-weight:750;
-  margin-top:15px;
-  border:0;
+  width:100%; padding:14px 17px; border-radius:11px;
+  background:var(--accent); color:#15111f; font-weight:750;
+  margin-top:15px; border:0;
 }
-
 .button:hover:not(:disabled) { background:#b09cff; }
-
-.button.secondary {
-  background:var(--panel2);
-  border:1px solid var(--border);
-  color:var(--text);
-}
-
-.button.ghost {
-  background:transparent;
-  color:var(--muted);
-  border:1px solid var(--border);
-}
-
-.button.small {
-  width:auto;
-  padding:9px 13px;
-  margin:0;
-  font-size:12px;
-}
-
+.button.secondary { background:var(--panel2); border:1px solid var(--border); color:var(--text); }
+.button.ghost { background:transparent; color:var(--muted); border:1px solid var(--border); }
+.button.small { width:auto; padding:9px 13px; margin:0; font-size:12px; }
 .message {
-  display:none;
-  padding:12px 14px;
-  border-radius:10px;
-  background:#30252b;
-  border:1px solid #68404b;
-  color:#ffaaaa;
-  font-size:12px;
-  line-height:1.5;
-  margin-bottom:15px;
-  white-space:pre-wrap;
+  display:none; padding:12px 14px; border-radius:10px;
+  background:#30252b; border:1px solid #68404b; color:#ffaaaa;
+  font-size:12px; line-height:1.5; margin-bottom:15px; white-space:pre-wrap;
 }
-
 .message.show { display:block; }
-
-.message.success {
-  background:#1d3329;
-  color:#9be7ba;
-  border-color:#315b43;
-}
-
-.divider {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  color:#686e7c;
-  font-size:11px;
-  margin:22px 0;
-}
-
-.divider:before,.divider:after {
-  content:"";
-  height:1px;
-  flex:1;
-  background:var(--border);
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-
+.message.success { background:#1d3329; color:#9be7ba; border-color:#315b43; }
+.divider { display:flex; align-items:center; gap:12px; color:#686e7c; font-size:11px; margin:22px 0; }
+.divider:before,.divider:after { content:""; height:1px; flex:1; background:var(--border); }
+.grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
 .game-card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:17px;
-  text-align:left;
-  color:var(--text);
-  min-height:145px;
-  position:relative;
+  background:var(--panel); border:1px solid var(--border); border-radius:16px;
+  padding:17px; text-align:left; color:var(--text); min-height:145px; position:relative;
 }
-
-.game-card.available {
-  border-color:#7259c4;
-  background:linear-gradient(145deg,#29233d,#191b23);
-}
-
-.game-card .emoji {
-  font-size:27px;
-  display:block;
-  margin-bottom:14px;
-}
-
-.game-card strong {
-  display:block;
-  font-size:15px;
-  margin-bottom:5px;
-}
-
-.game-card small {
-  color:var(--muted);
-  font-size:11px;
-}
-
-.game-card .soon {
-  position:absolute;
-  top:12px;
-  right:10px;
-  color:#a4a8b4;
-  font-size:9px;
-  background:#303440;
-  border-radius:20px;
-  padding:5px 7px;
-}
-
-.room-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:12px;
-  margin-bottom:22px;
-}
-
-.room-code {
-  background:#11131a;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:12px 15px;
-  text-align:center;
-  min-width:115px;
-}
-
-.room-code small {
-  display:block;
-  color:var(--muted);
-  font-size:10px;
-  margin-bottom:5px;
-}
-
-.room-code strong {
-  font-size:21px;
-  letter-spacing:3px;
-}
-
-.member {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:13px 0;
-  border-bottom:1px solid var(--border);
-}
-
+.game-card.available { border-color:#7259c4; background:linear-gradient(145deg,#29233d,#191b23); }
+.game-card .emoji { font-size:27px; display:block; margin-bottom:14px; }
+.game-card strong { display:block; font-size:15px; margin-bottom:5px; }
+.game-card small { color:var(--muted); font-size:11px; }
+.game-card .soon { position:absolute; top:12px; right:10px; color:#a4a8b4; font-size:9px; background:#303440; border-radius:20px; padding:5px 7px; }
+.room-header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:22px; }
+.room-code { background:#11131a; border:1px solid var(--border); border-radius:12px; padding:12px 15px; text-align:center; min-width:115px; }
+.room-code small { display:block; color:var(--muted); font-size:10px; margin-bottom:5px; }
+.room-code strong { font-size:21px; letter-spacing:3px; }
+.member { display:flex; justify-content:space-between; align-items:center; padding:13px 0; border-bottom:1px solid var(--border); }
 .member:last-child { border-bottom:0; }
-
-.member-left {
-  display:flex;
-  align-items:center;
-  gap:11px;
-}
-
-.avatar {
-  width:35px;
-  height:35px;
-  border-radius:11px;
-  display:grid;
-  place-items:center;
-  background:#30294a;
-  color:#c2b2ff;
-  font-weight:800;
-  font-size:13px;
-}
-
-.avatar.ai {
-  background:#25372f;
-  color:#9be7ba;
-}
-
+.member-left { display:flex; align-items:center; gap:11px; }
+.avatar { width:35px; height:35px; border-radius:11px; display:grid; place-items:center; background:#30294a; color:#c2b2ff; font-weight:800; font-size:13px; }
+.avatar.ai { background:#25372f; color:#9be7ba; }
 .member-name { font-size:13px; font-weight:650; }
-
-.host-tag {
-  color:#c2b2ff;
-  background:#30294a;
-  border-radius:20px;
-  padding:5px 8px;
-  font-size:10px;
-}
-
-.ai-tag {
-  color:#9be7ba;
-  background:#20352b;
-  border-radius:20px;
-  padding:5px 8px;
-  font-size:10px;
-}
-
-.seat-info {
-  display:flex;
-  justify-content:space-between;
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:12px;
-}
-
-.selected-game {
-  display:flex;
-  gap:13px;
-  align-items:center;
-  background:#29233d;
-  border:1px solid #7259c4;
-  padding:15px;
-  border-radius:13px;
-  margin-bottom:18px;
-}
-
+.host-tag { color:#c2b2ff; background:#30294a; border-radius:20px; padding:5px 8px; font-size:10px; }
+.ai-tag { color:#9be7ba; background:#20352b; border-radius:20px; padding:5px 8px; font-size:10px; }
+.seat-info { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; margin-bottom:12px; }
+.selected-game { display:flex; gap:13px; align-items:center; background:#29233d; border:1px solid #7259c4; padding:15px; border-radius:13px; margin-bottom:18px; }
 .selected-game .emoji { font-size:28px; }
 .selected-game strong { font-size:14px; }
-
-.selected-game small {
-  display:block;
-  color:#b4abc9;
-  margin-top:4px;
-  font-size:11px;
-}
-
-.info-line {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.5;
-  margin-top:12px;
-}
-
+.selected-game small { display:block; color:#b4abc9; margin-top:4px; font-size:11px; }
+.info-line { color:var(--muted); font-size:12px; line-height:1.5; margin-top:12px; }
 .info-line.good { color:var(--green); }
 .info-line.bad { color:var(--red); }
-
-.back {
-  color:var(--muted);
-  background:none;
-  padding:0;
-  font-size:12px;
-  margin-bottom:22px;
-  border:0;
-}
-
+.back { color:var(--muted); background:none; padding:0; font-size:12px; margin-bottom:22px; border:0; }
 .hidden { display:none !important; }
-
-footer {
-  text-align:center;
-  color:#646977;
-  font-size:11px;
-  margin-top:45px;
-}
+footer { text-align:center; color:#646977; font-size:11px; margin-top:45px; }
 
 /* GAME */
-
-.game-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:18px;
-}
-
+.game-top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; }
 .game-top h1 { font-size:30px; }
-
-.game-meta {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:5px;
-}
-
-.score-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
-  gap:8px;
-  margin-bottom:16px;
-}
-
-.score-card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:11px;
-  min-width:0;
-}
-
-.score-card.current {
-  border-color:var(--accent);
-  background:#29233d;
-}
-
-.score-name {
-  font-size:11px;
-  font-weight:700;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-
-.score-points {
-  font-size:20px;
-  font-weight:800;
-  margin-top:5px;
-}
-
-.score-round {
-  color:var(--muted);
-  font-size:10px;
-  margin-top:3px;
-}
-
+.game-meta { color:var(--muted); font-size:12px; margin-top:5px; }
+.score-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; margin-bottom:16px; }
+.score-card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:11px; min-width:0; }
+.score-card.current { border-color:var(--accent); background:#29233d; }
+.score-name { font-size:11px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.score-points { font-size:20px; font-weight:800; margin-top:5px; }
+.score-round { color:var(--muted); font-size:10px; margin-top:3px; }
 .table-area {
-  background:
-    radial-gradient(ellipse at center,#244b3d 0%,#17372e 60%,#122a25 100%);
-  border:5px solid #3c3028;
-  border-radius:24px;
-  min-height:290px;
-  padding:18px 12px;
-  margin-bottom:17px;
-  box-shadow:inset 0 0 25px #0005,0 8px 20px #0003;
+  background:radial-gradient(ellipse at center,#244b3d 0%,#17372e 60%,#122a25 100%);
+  border:5px solid #3c3028; border-radius:24px; min-height:290px;
+  padding:18px 12px; margin-bottom:17px; box-shadow:inset 0 0 25px #0005,0 8px 20px #0003;
 }
-
-.table-label {
-  color:#c1d9cb;
-  text-align:center;
-  font-size:11px;
-  opacity:.8;
-  margin-bottom:12px;
-}
-
-.table-players {
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:5px;
-  margin-bottom:22px;
-}
-
-.table-player {
-  text-align:center;
-  color:#e7f2eb;
-  font-size:10px;
-  min-width:0;
-}
-
-.table-player strong {
-  display:block;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-
-.table-player .count {
-  color:#b6d2c2;
-  margin-top:4px;
-}
-
-.table-player.active strong { color:#d5c7ff; }
-
-.table-player.active .player-marker {
-  color:#d5c7ff;
-}
-
-.player-marker {
-  font-size:10px;
-  margin-top:3px;
-  min-height:13px;
-}
-
-.trick-area {
-  min-height:120px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:9px;
-}
-
-.empty-trick {
-  color:#b6d2c2;
-  font-size:12px;
-  opacity:.7;
-}
-
+.table-label { color:#c1d9cb; text-align:center; font-size:11px; opacity:.8; margin-bottom:12px; }
+.table-players { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; margin-bottom:22px; }
+.table-player { text-align:center; color:#e7f2eb; font-size:10px; min-width:0; }
+.table-player strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.table-player .count { color:#b6d2c2; margin-top:4px; }
+.table-player.active strong,.table-player.active .player-marker { color:#d5c7ff; }
+.player-marker { font-size:10px; margin-top:3px; min-height:13px; }
+.trick-area { min-height:120px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:9px; }
+.empty-trick { color:#b6d2c2; font-size:12px; opacity:.7; }
 .played-card {
-  width:55px;
-  height:76px;
-  background:#fff;
-  border-radius:8px;
-  color:#171923;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  padding:6px;
-  box-shadow:0 3px 8px #0005;
-  font-weight:800;
+  width:55px; height:76px; background:#fff; border-radius:8px; color:#171923;
+  display:flex; flex-direction:column; justify-content:space-between; padding:6px;
+  box-shadow:0 3px 8px #0005; font-weight:800;
 }
-
 .played-card.red { color:#d43e4b; }
-
 .played-card .rank { font-size:17px; }
 .played-card .suit { font-size:22px; text-align:right; }
-
-.played-by {
-  color:#d8e9df;
-  font-size:9px;
-  text-align:center;
-  margin-top:4px;
-}
-
-.hand-panel {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:15px 12px;
-  margin-bottom:15px;
-}
-
-.hand-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  margin-bottom:13px;
-}
-
+.played-by { color:#d8e9df; font-size:9px; text-align:center; margin-top:4px; }
+.hand-panel { background:var(--panel); border:1px solid var(--border); border-radius:17px; padding:15px 12px; margin-bottom:15px; }
+.hand-header { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:13px; }
 .hand-header strong { font-size:14px; }
 .hand-header span { font-size:11px; color:var(--muted); }
-
-.hand {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:7px;
-}
-
+.hand { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; }
 .hand-card {
-  width:54px;
-  height:77px;
-  border:2px solid #e6e6e6;
-  border-radius:8px;
-  background:#fff;
-  color:#171923;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  padding:6px;
-  text-align:left;
-  box-shadow:0 3px 7px #0003;
-  flex-shrink:0;
-  position:relative;
+  width:54px; height:77px; border:2px solid #e6e6e6; border-radius:8px;
+  background:#fff; color:#171923; display:flex; flex-direction:column;
+  justify-content:space-between; padding:6px; text-align:left;
+  box-shadow:0 3px 7px #0003; flex-shrink:0; position:relative;
 }
-
 .hand-card.red { color:#d43e4b; }
-
 .hand-card .rank { font-size:16px; font-weight:850; }
 .hand-card .suit { font-size:22px; text-align:right; }
-
-.hand-card.selected {
-  transform:translateY(-9px);
-  border-color:var(--accent);
-  box-shadow:0 0 0 2px var(--accent);
-}
-
-.hand-card:disabled {
-  opacity:.55;
-}
-
-.game-controls {
-  display:flex;
-  gap:9px;
-}
-
+.hand-card.selected { transform:translateY(-9px); border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
+.hand-card:disabled { opacity:.55; }
+.game-controls { display:flex; gap:9px; }
 .game-controls .button { margin-top:0; }
-
-.turn-info {
-  text-align:center;
-  font-size:12px;
-  color:var(--muted);
-  margin:10px 0;
-  min-height:18px;
-}
-
+.turn-info { text-align:center; font-size:12px; color:var(--muted); margin:10px 0; min-height:18px; }
 .turn-info.good { color:var(--green); }
-
-.game-status {
-  text-align:center;
-  padding:12px;
-  background:#29233d;
-  border:1px solid #7259c4;
-  border-radius:12px;
-  font-size:12px;
-  margin-bottom:15px;
-  line-height:1.5;
-}
-
-.round-history {
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.7;
-  max-height:130px;
-  overflow:auto;
-}
-
+.game-status { text-align:center; padding:12px; background:#29233d; border:1px solid #7259c4; border-radius:12px; font-size:12px; margin-bottom:15px; line-height:1.5; }
+.round-history { color:var(--muted); font-size:11px; line-height:1.7; max-height:130px; overflow:auto; }
 @media(max-width:500px) {
   .app { padding:18px 12px 40px; }
   header { margin-bottom:28px; }
@@ -676,7 +178,6 @@ footer {
 
 <body>
 <div class="app">
-
 <header>
   <div>
     <div class="logo">card<span>ly</span></div>
@@ -690,24 +191,17 @@ footer {
 
 <div id="message" class="message"></div>
 
-<!-- HOME -->
-
 <section id="screenHome" class="screen active">
   <div class="eyebrow">Välkommen till Cardly</div>
   <h1>Spela tillsammans.</h1>
-  <p class="subtitle">
-    Skapa ett spelrum eller anslut till ett befintligt rum.
-    Välj sedan vilket spel ni vill spela.
-  </p>
+  <p class="subtitle">Skapa ett spelrum eller anslut till ett befintligt rum. Välj sedan vilket spel ni vill spela.</p>
 
   <div class="panel">
     <h3>Skapa spelrum</h3>
     <p>Starta ett nytt rum och bjud in dina vänner.</p>
     <label for="createName">Ditt spelarnamn</label>
     <input id="createName" maxlength="20" placeholder="Ditt namn">
-    <button class="button" id="createButton" onclick="createRoom()">
-      Skapa spelrum
-    </button>
+    <button class="button" id="createButton" onclick="createRoom()">Skapa spelrum</button>
   </div>
 
   <div class="divider">ELLER</div>
@@ -718,61 +212,26 @@ footer {
     <label for="joinName">Ditt spelarnamn</label>
     <input id="joinName" maxlength="20" placeholder="Ditt namn">
     <label for="joinCode">Rumskod</label>
-    <input id="joinCode" maxlength="6" placeholder="ABC123"
-      style="text-transform:uppercase;letter-spacing:3px">
-    <button class="button secondary" id="joinButton" onclick="joinRoom()">
-      Anslut till rum
-    </button>
+    <input id="joinCode" maxlength="6" placeholder="ABC123" style="text-transform:uppercase;letter-spacing:3px">
+    <button class="button secondary" id="joinButton" onclick="joinRoom()">Anslut till rum</button>
   </div>
 </section>
-
-<!-- GAME SELECTION -->
 
 <section id="screenGames" class="screen">
   <div class="eyebrow">Spelval</div>
   <h1>Välj spel.</h1>
-  <p class="subtitle">
-    Som spelledare väljer du vilket spel ni ska spela.
-    Övriga spelare väntar i lobbyn.
-  </p>
+  <p class="subtitle">Som spelledare väljer du vilket spel ni ska spela. Övriga spelare väntar i lobbyn.</p>
 
   <div id="hostGameSelection">
     <div class="grid">
       <button class="game-card available" onclick="selectGame('hearts')">
-        <span class="emoji">♥️</span>
-        <strong>Hjärter</strong>
-        <small>4–5 spelare · Strategi</small>
+        <span class="emoji">♥️</span><strong>Hjärter</strong><small>4–5 spelare · Strategi</small>
       </button>
-      <button class="game-card" disabled>
-        <span class="soon">Kommer snart</span>
-        <span class="emoji">♠️</span>
-        <strong>Plump</strong>
-        <small>Budgivning och stick</small>
-      </button>
-      <button class="game-card" disabled>
-        <span class="soon">Kommer snart</span>
-        <span class="emoji">🃏</span>
-        <strong>Chicago</strong>
-        <small>Poäng och pokerhänder</small>
-      </button>
-      <button class="game-card" disabled>
-        <span class="soon">Kommer snart</span>
-        <span class="emoji">♦️</span>
-        <strong>Vändtia</strong>
-        <small>Kortspel för flera</small>
-      </button>
-      <button class="game-card" disabled>
-        <span class="soon">Kommer snart</span>
-        <span class="emoji">♣️</span>
-        <strong>Whist</strong>
-        <small>Traditionellt stickspel</small>
-      </button>
-      <button class="game-card" disabled>
-        <span class="soon">Kommer snart</span>
-        <span class="emoji">🎴</span>
-        <strong>Finns i sjön</strong>
-        <small>Klassiskt kortspel</small>
-      </button>
+      <button class="game-card" disabled><span class="soon">Kommer snart</span><span class="emoji">♠️</span><strong>Plump</strong><small>Budgivning och stick</small></button>
+      <button class="game-card" disabled><span class="soon">Kommer snart</span><span class="emoji">🃏</span><strong>Chicago</strong><small>Poäng och pokerhänder</small></button>
+      <button class="game-card" disabled><span class="soon">Kommer snart</span><span class="emoji">♦️</span><strong>Vändtia</strong><small>Kortspel för flera</small></button>
+      <button class="game-card" disabled><span class="soon">Kommer snart</span><span class="emoji">♣️</span><strong>Whist</strong><small>Traditionellt stickspel</small></button>
+      <button class="game-card" disabled><span class="soon">Kommer snart</span><span class="emoji">🎴</span><strong>Finns i sjön</strong><small>Klassiskt kortspel</small></button>
     </div>
   </div>
 
@@ -780,36 +239,22 @@ footer {
     <h3>Väntar på spelledaren</h3>
     <p>Spelledaren väljer vilket spel ni ska spela.</p>
   </div>
-
-  <button class="button secondary" onclick="showLobby()">
-    Till spellobbyn
-  </button>
+  <button class="button secondary" onclick="showLobby()">Till spellobbyn</button>
 </section>
-
-<!-- LOBBY -->
 
 <section id="screenLobby" class="screen">
   <div class="eyebrow">Spellobby</div>
-
   <div class="room-header">
     <div>
       <h1>Spelrum.</h1>
-      <p class="subtitle" style="margin:8px 0 0">
-        Bjud in vänner och välj ett spel.
-      </p>
+      <p class="subtitle" style="margin:8px 0 0">Bjud in vänner och välj ett spel.</p>
     </div>
-    <div class="room-code">
-      <small>RUMSKOD</small>
-      <strong id="lobbyCode">------</strong>
-    </div>
+    <div class="room-code"><small>RUMSKOD</small><strong id="lobbyCode">------</strong></div>
   </div>
 
   <div id="selectedGamePanel" class="selected-game hidden">
     <span class="emoji" id="selectedGameEmoji">♥️</span>
-    <div>
-      <strong id="selectedGameName">Hjärter</strong>
-      <small id="selectedGameDescription">4–5 spelare</small>
-    </div>
+    <div><strong id="selectedGameName">Hjärter</strong><small id="selectedGameDescription">4–5 spelare</small></div>
   </div>
 
   <div id="noGamePanel" class="panel">
@@ -817,40 +262,34 @@ footer {
     <p>Spelledaren behöver välja ett spel innan ni kan börja.</p>
   </div>
 
+  <div id="targetScorePanel" class="panel hidden">
+    <h3>Poänggräns</h3>
+    <p>Spelet avslutas när någon når eller passerar den valda poänggränsen.</p>
+    <label for="targetScore">Avsluta vid</label>
+    <select id="targetScore">
+      <option value="50">50 poäng</option>
+      <option value="75">75 poäng</option>
+      <option value="100" selected>100 poäng</option>
+      <option value="150">150 poäng</option>
+    </select>
+  </div>
+
   <div class="panel">
-    <div class="seat-info">
-      <span>Spelare i rummet</span>
-      <span id="memberCount">0 spelare</span>
-    </div>
+    <div class="seat-info"><span>Spelare i rummet</span><span id="memberCount">0 spelare</span></div>
     <div id="memberList"></div>
   </div>
 
   <div id="aiControls" class="panel hidden">
     <h3>AI-spelare</h3>
     <p>Lägg till datorstyrda spelare för att fylla platserna.</p>
-    <button id="addAIButton" class="button secondary" onclick="addAI()">
-      + Lägg till AI
-    </button>
+    <button id="addAIButton" class="button secondary" onclick="addAI()">+ Lägg till AI</button>
   </div>
 
-  <button class="button secondary" onclick="copyInvite()">
-    Kopiera inbjudningslänk
-  </button>
-
-  <button id="chooseGameButton" class="button secondary"
-    onclick="showGameSelection()">
-    Välj spel
-  </button>
-
-  <button id="startButton" class="button hidden"
-    onclick="startGame()">
-    Starta spel
-  </button>
-
+  <button class="button secondary" onclick="copyInvite()">Kopiera inbjudningslänk</button>
+  <button id="chooseGameButton" class="button secondary" onclick="showGameSelection()">Välj spel</button>
+  <button id="startButton" class="button hidden" onclick="startGame()">Starta spel</button>
   <div id="startInfo" class="info-line"></div>
 </section>
-
-<!-- GAME -->
 
 <section id="screenGame" class="screen">
   <div class="game-top">
@@ -859,52 +298,35 @@ footer {
       <h1>Hjärter</h1>
       <div class="game-meta" id="gameMeta">Runda 1</div>
     </div>
-    <button class="button ghost small" onclick="showGameInfo()">
-      Regler
-    </button>
+    <button class="button ghost small" onclick="showGameInfo()">Regler</button>
   </div>
 
-  <div id="gameStatus" class="game-status">
-    Hämtar spelet...
-  </div>
-
+  <div id="gameStatus" class="game-status">Hämtar spelet...</div>
   <div id="scoreGrid" class="score-grid"></div>
 
   <div class="table-area">
     <div class="table-label">SPELBORDET</div>
     <div id="tablePlayers" class="table-players"></div>
-    <div id="trickArea" class="trick-area">
-      <span class="empty-trick">Inga kort på bordet</span>
-    </div>
+    <div id="trickArea" class="trick-area"><span class="empty-trick">Inga kort på bordet</span></div>
   </div>
 
   <div class="hand-panel">
-    <div class="hand-header">
-      <strong>Din hand</strong>
-      <span id="handCount">0 kort</span>
-    </div>
+    <div class="hand-header"><strong>Din hand</strong><span id="handCount">0 kort</span></div>
     <div id="hand" class="hand"></div>
     <div id="turnInfo" class="turn-info"></div>
 
     <div id="passControls" class="game-controls hidden">
-      <button id="passButton" class="button" onclick="submitPass()">
-        Byt valda kort
-      </button>
+      <button id="passButton" class="button" onclick="submitPass()">Byt valda kort</button>
     </div>
-
     <div id="playControls" class="game-controls hidden">
-      <button id="playButton" class="button" onclick="playSelectedCard()">
-        Spela valt kort
-      </button>
+      <button id="playButton" class="button" onclick="playSelectedCard()">Spela valt kort</button>
     </div>
   </div>
 
   <div id="roundFinishedPanel" class="panel hidden">
     <h3 id="roundFinishedTitle">Rundan är klar</h3>
     <p id="roundFinishedText"></p>
-    <button id="nextRoundButton" class="button" onclick="nextRound()">
-      Nästa runda
-    </button>
+    <button id="nextRoundButton" class="button" onclick="nextRound()">Nästa runda</button>
   </div>
 
   <div id="gameFinishedPanel" class="panel hidden">
@@ -926,11 +348,8 @@ footer {
 // SUPABASE
 // =====================================================
 
-const SUPABASE_URL =
-  "https://dbtttrzbbklvzfmkpotf.supabase.co";
-
-const SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_PoSZNmr3fXfSuyNyxdc_Mg_Wx-BkvnM";
+const SUPABASE_URL = "https://dbtttrzbbklvzfmkpotf.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_PoSZNmr3fXfSuyNyxdc_Mg_Wx-BkvnM";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
@@ -953,17 +372,18 @@ let realtimeChannel = null;
 let refreshTimer = null;
 let gamePollTimer = null;
 let lobbyPollTimer = null;
+let aiTimer = null;
 
 let selectedCards = [];
 let selectedCard = null;
 let busy = false;
+let aiAdvanceBusy = false;
+let gameStateFetching = false;
+let roomRefreshPromise = null;
+let lastAIAdvanceAt = 0;
 
 const games = {
-  hearts: {
-    name: "Hjärter",
-    emoji: "♥️",
-    description: "4–5 spelare · Strategi"
-  }
+  hearts: { name:"Hjärter", emoji:"♥️", description:"4–5 spelare · Strategi" }
 };
 
 // =====================================================
@@ -975,10 +395,9 @@ function $(id) {
 }
 
 function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(screen => {
+  document.querySelectorAll(".screen").forEach((screen) => {
     screen.classList.remove("active");
   });
-
   $(id).classList.add("active");
   hideMessage();
 }
@@ -1006,6 +425,12 @@ function totalPlayers() {
   return currentMembers.length + currentAI.length;
 }
 
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+  })[char]);
+}
+
 function stopGamePolling() {
   if (gamePollTimer) clearInterval(gamePollTimer);
   gamePollTimer = null;
@@ -1016,49 +441,58 @@ function stopLobbyPolling() {
   lobbyPollTimer = null;
 }
 
+function stopAICoordinator() {
+  if (aiTimer) clearInterval(aiTimer);
+  aiTimer = null;
+}
+
 function startLobbyPolling() {
   stopLobbyPolling();
 
   lobbyPollTimer = setInterval(async () => {
     if (!currentRoom || currentRoom.status !== "waiting") return;
-
     try {
       await refreshRoom();
     } catch (error) {
       console.error("Lobby refresh:", error);
     }
-  }, 3000);
+  }, 2500);
 }
 
 function startGamePolling() {
   stopGamePolling();
 
   gamePollTimer = setInterval(async () => {
-    if (!currentRoom || currentRoom.status !== "playing") return;
+    if (!currentRoom || currentRoom.status === "waiting") return;
+    if (!currentGameState || !["passing", "playing"].includes(currentGameState.phase)) return;
 
     try {
       await getGameState();
     } catch (error) {
       console.error("Game refresh:", error);
     }
-  }, 1800);
+  }, 650);
+
+  startAICoordinator();
 }
 
 function showLobby() {
   if (!currentRoom) return;
-
+  if (currentRoom.status === "playing" || currentRoom.status === "finished") {
+    getGameState();
+    showScreen("screenGame");
+    return;
+  }
   showScreen("screenLobby");
   renderLobby();
 }
 
 function showGameSelection() {
   if (!currentRoom) return;
-
   if (!isHost()) {
     showMessage("Endast spelledaren kan välja spel.");
     return;
   }
-
   showScreen("screenGames");
   renderGameSelection();
 }
@@ -1068,47 +502,27 @@ function renderGameSelection() {
   $("nonHostGameMessage").classList.toggle("hidden", isHost());
 }
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
-}
-
 // =====================================================
 // EDGE FUNCTION
 // =====================================================
 
 async function gameAction(action, extra = {}) {
-  const { data, error } = await db.functions.invoke(
-    "cardly-game",
-    {
-      body: {
-        action,
-        room_id: currentRoom.id,
-        ...extra
-      }
-    }
-  );
+  const { data, error } = await db.functions.invoke("cardly-game", {
+    body: { action, room_id: currentRoom.id, ...extra }
+  });
 
   if (error) {
     let details = error.message || "Okänt funktionsfel.";
-
     if (error.context) {
       try {
         const body = await error.context.json();
         if (body.error) details = body.error;
       } catch {}
     }
-
     throw new Error(details);
   }
 
   if (data?.error) throw new Error(data.error);
-
   return data;
 }
 
@@ -1133,10 +547,7 @@ async function initialize() {
 
     const params = new URLSearchParams(location.search);
     const roomCode = params.get("room");
-
-    if (roomCode) {
-      $("joinCode").value = roomCode.toUpperCase();
-    }
+    if (roomCode) $("joinCode").value = roomCode.toUpperCase();
 
   } catch (error) {
     $("connectionStatus").textContent = "Anslutningsfel";
@@ -1145,12 +556,11 @@ async function initialize() {
 }
 
 // =====================================================
-// CREATE ROOM
+// CREATE / JOIN ROOM
 // =====================================================
 
 async function createRoom() {
   hideMessage();
-
   const displayName = $("createName").value.trim();
 
   if (!displayName) {
@@ -1161,16 +571,13 @@ async function createRoom() {
   $("createButton").disabled = true;
 
   try {
-    const { data, error } = await db.rpc(
-      "create_cardly_room",
-      { p_display_name: displayName }
-    );
-
+    const { data, error } = await db.rpc("create_cardly_room", {
+      p_display_name: displayName
+    });
     if (error) throw error;
 
     currentRoom = data.room;
     currentMember = data.member;
-
     await enterRoom();
 
   } catch (error) {
@@ -1179,10 +586,6 @@ async function createRoom() {
     $("createButton").disabled = false;
   }
 }
-
-// =====================================================
-// JOIN ROOM
-// =====================================================
 
 async function joinRoom() {
   hideMessage();
@@ -1194,7 +597,6 @@ async function joinRoom() {
     showMessage("Ange ditt spelarnamn.");
     return;
   }
-
   if (code.length !== 6) {
     showMessage("Rumskoden måste vara sex tecken.");
     return;
@@ -1203,19 +605,14 @@ async function joinRoom() {
   $("joinButton").disabled = true;
 
   try {
-    const { data, error } = await db.rpc(
-      "join_cardly_room",
-      {
-        p_code: code,
-        p_display_name: displayName
-      }
-    );
-
+    const { data, error } = await db.rpc("join_cardly_room", {
+      p_code: code,
+      p_display_name: displayName
+    });
     if (error) throw error;
 
     currentRoom = data.room;
     currentMember = data.member;
-
     await enterRoom();
 
   } catch (error) {
@@ -1226,81 +623,83 @@ async function joinRoom() {
 }
 
 // =====================================================
-// ENTER ROOM
+// ENTER / REFRESH ROOM
 // =====================================================
 
 async function enterRoom() {
-  history.replaceState(
-    {},
-    "",
-    location.pathname + "?room=" + currentRoom.code
-  );
+  history.replaceState({}, "", location.pathname + "?room=" + currentRoom.code);
 
   await refreshRoom();
   subscribeToRoom();
 
-  if (currentRoom.status === "playing") {
+  if (currentRoom.status === "playing" || currentRoom.status === "finished") {
     await getGameState();
+    showScreen("screenGame");
     startGamePolling();
   } else {
-    showLobby();
+    showScreen("screenLobby");
     startLobbyPolling();
   }
 }
 
-// =====================================================
-// REFRESH ROOM
-// =====================================================
-
 async function refreshRoom() {
   if (!currentRoom) return;
+  if (roomRefreshPromise) return roomRefreshPromise;
 
-  const { data: room, error: roomError } = await db
-    .from("rooms")
-    .select("*")
-    .eq("id", currentRoom.id)
-    .single();
+  roomRefreshPromise = (async () => {
+    const roomId = currentRoom.id;
 
-  if (roomError) throw roomError;
+    const { data: room, error: roomError } = await db
+      .from("rooms").select("*").eq("id", roomId).single();
 
-  currentRoom = room;
+    if (roomError) throw roomError;
 
-  const { data: member, error: myMemberError } = await db
-    .from("room_members")
-    .select("*")
-    .eq("room_id", currentRoom.id)
-    .eq("user_id", currentUser.id)
-    .single();
+    const { data: member, error: memberError } = await db
+      .from("room_members").select("*")
+      .eq("room_id", roomId)
+      .eq("user_id", currentUser.id)
+      .single();
 
-  if (myMemberError) throw myMemberError;
+    if (memberError) throw memberError;
 
-  currentMember = member;
+    const lobby = await gameAction("get_lobby");
 
-  const lobby = await gameAction("get_lobby");
+    // Backendets status används som kontroll efter den direkta läsningen.
+    currentRoom = {
+      ...room,
+      status: lobby.room?.status || room.status,
+      game_key: lobby.room?.game_key ?? room.game_key,
+      host_user_id: lobby.room?.host_user_id ?? room.host_user_id
+    };
 
-  currentMembers = lobby.humans || [];
-  currentAI = lobby.ai_players || [];
+    currentMember = member;
+    currentMembers = lobby.humans || [];
+    currentAI = lobby.ai_players || [];
 
-  renderLobby();
-  renderGameSelection();
+    renderLobby();
+    renderGameSelection();
 
-  if (currentRoom.status === "playing") {
-    stopLobbyPolling();
+    if (currentRoom.status === "playing" || currentRoom.status === "finished") {
+      stopLobbyPolling();
 
-    if ($("screenGame").classList.contains("active")) {
-      return;
+      if (!$("screenGame").classList.contains("active")) {
+        await getGameState();
+        showScreen("screenGame");
+        startGamePolling();
+      }
+    } else {
+      if (!$("screenGame").classList.contains("active")) {
+        if (!$("screenLobby").classList.contains("active")) {
+          showScreen("screenLobby");
+        }
+      }
     }
+  })();
 
-    await getGameState();
-    startGamePolling();
-
-  } else if (currentRoom.status === "finished") {
-    stopLobbyPolling();
-    stopGamePolling();
-  } else {
-    if (!$("screenGame").classList.contains("active")) {
-      showScreen("screenLobby");
-    }
+  try {
+    await roomRefreshPromise;
+  } finally {
+    roomRefreshPromise = null;
   }
 }
 
@@ -1309,48 +708,30 @@ async function refreshRoom() {
 // =====================================================
 
 function subscribeToRoom() {
-  if (realtimeChannel) {
-    db.removeChannel(realtimeChannel);
-  }
+  if (realtimeChannel) db.removeChannel(realtimeChannel);
 
   realtimeChannel = db
     .channel("cardly-room-" + currentRoom.id)
-
-    .on(
-      "postgres_changes",
-      {
-        event: "*",
-        schema: "public",
-        table: "room_members",
-        filter: "room_id=eq." + currentRoom.id
-      },
-      scheduleRefresh
-    )
-
-    .on(
-      "postgres_changes",
-      {
-        event: "*",
-        schema: "public",
-        table: "rooms",
-        filter: "id=eq." + currentRoom.id
-      },
-      scheduleRefresh
-    )
-
+    .on("postgres_changes", {
+      event:"*", schema:"public", table:"room_members",
+      filter:"room_id=eq." + currentRoom.id
+    }, scheduleRefresh)
+    .on("postgres_changes", {
+      event:"*", schema:"public", table:"rooms",
+      filter:"id=eq." + currentRoom.id
+    }, scheduleRefresh)
     .subscribe();
 }
 
 function scheduleRefresh() {
   clearTimeout(refreshTimer);
-
   refreshTimer = setTimeout(async () => {
     try {
       await refreshRoom();
     } catch (error) {
       console.error("Refresh error:", error);
     }
-  }, 250);
+  }, 200);
 }
 
 // =====================================================
@@ -1361,13 +742,12 @@ function renderLobby() {
   if (!currentRoom) return;
 
   $("lobbyCode").textContent = currentRoom.code;
-  $("memberCount").textContent =
-    totalPlayers() + " spelare";
+  $("memberCount").textContent = totalPlayers() + " spelare";
 
   const list = $("memberList");
   list.innerHTML = "";
 
-  currentMembers.forEach(member => {
+  currentMembers.forEach((member) => {
     const row = document.createElement("div");
     row.className = "member";
 
@@ -1376,15 +756,13 @@ function renderLobby() {
 
     const avatar = document.createElement("div");
     avatar.className = "avatar";
-    avatar.textContent =
-      member.display_name.charAt(0).toUpperCase();
+    avatar.textContent = member.display_name.charAt(0).toUpperCase();
 
     const name = document.createElement("div");
     name.className = "member-name";
     name.textContent = member.display_name;
 
-    left.appendChild(avatar);
-    left.appendChild(name);
+    left.append(avatar, name);
     row.appendChild(left);
 
     if (member.user_id === currentRoom.host_user_id) {
@@ -1397,7 +775,7 @@ function renderLobby() {
     list.appendChild(row);
   });
 
-  currentAI.forEach(bot => {
+  currentAI.forEach((bot) => {
     const row = document.createElement("div");
     row.className = "member";
 
@@ -1412,16 +790,13 @@ function renderLobby() {
     name.className = "member-name";
     name.textContent = bot.display_name;
 
-    left.appendChild(avatar);
-    left.appendChild(name);
+    left.append(avatar, name);
     row.appendChild(left);
 
     const right = document.createElement("div");
-
     const tag = document.createElement("span");
     tag.className = "ai-tag";
     tag.textContent = "Dator";
-
     right.appendChild(tag);
 
     if (isHost() && currentRoom.status === "waiting") {
@@ -1437,8 +812,7 @@ function renderLobby() {
     list.appendChild(row);
   });
 
-  const selected = currentRoom.game_key;
-  const game = games[selected];
+  const game = games[currentRoom.game_key];
 
   $("selectedGamePanel").classList.toggle("hidden", !game);
   $("noGamePanel").classList.toggle("hidden", !!game);
@@ -1449,10 +823,11 @@ function renderLobby() {
     $("selectedGameDescription").textContent = game.description;
   }
 
-  $("chooseGameButton").classList.toggle("hidden", !isHost());
-  $("aiControls").classList.toggle(
-    "hidden",
-    !isHost() || currentRoom.status !== "waiting"
+  const waiting = currentRoom.status === "waiting";
+  $("chooseGameButton").classList.toggle("hidden", !isHost() || !waiting);
+  $("aiControls").classList.toggle("hidden", !isHost() || !waiting);
+  $("targetScorePanel").classList.toggle(
+    "hidden", !isHost() || !waiting || currentRoom.game_key !== "hearts"
   );
 
   $("addAIButton").disabled = totalPlayers() >= 5;
@@ -1470,6 +845,11 @@ function renderLobby() {
     return;
   }
 
+  if (!waiting) {
+    startInfo.textContent = "Spelet har startat.";
+    return;
+  }
+
   if (!game) {
     startInfo.textContent = "Välj ett spel för att fortsätta.";
     return;
@@ -1477,28 +857,25 @@ function renderLobby() {
 
   startButton.classList.remove("hidden");
 
-  if (selected === "hearts") {
+  if (currentRoom.game_key === "hearts") {
     const count = totalPlayers();
 
     if (count < 4) {
       startButton.disabled = true;
       startButton.textContent = "Väntar på spelare";
       startInfo.classList.add("bad");
-      startInfo.textContent =
-        "Hjärter kräver minst 4 spelare. " +
+      startInfo.textContent = "Hjärter kräver minst 4 spelare. " +
         (4 - count) + " spelare till behövs.";
     } else if (count === 4 || count === 5) {
       startButton.disabled = false;
       startButton.textContent = "Starta Hjärter";
       startInfo.classList.add("good");
-      startInfo.textContent =
-        "Perfekt! " + count + " spelare kan spela Hjärter.";
+      startInfo.textContent = "Perfekt! " + count + " spelare kan spela Hjärter.";
     } else {
       startButton.disabled = true;
       startButton.textContent = "För många spelare";
       startInfo.classList.add("bad");
-      startInfo.textContent =
-        "Hjärter tillåter högst 5 spelare.";
+      startInfo.textContent = "Hjärter tillåter högst 5 spelare.";
     }
   }
 }
@@ -1510,6 +887,7 @@ function renderLobby() {
 async function addAI() {
   if (!isHost()) return;
 
+  hideMessage();
   $("addAIButton").disabled = true;
 
   try {
@@ -1525,6 +903,8 @@ async function addAI() {
 
 async function removeAI(aiId) {
   if (!isHost()) return;
+
+  hideMessage();
 
   try {
     await gameAction("remove_ai", { ai_id: aiId });
@@ -1544,26 +924,22 @@ async function selectGame(gameKey) {
     showMessage("Endast spelledaren kan välja spel.");
     return;
   }
-
   if (!games[gameKey]) {
     showMessage("Det spelet är inte tillgängligt ännu.");
     return;
   }
 
-  try {
-    const { error } = await db.rpc(
-      "select_cardly_game",
-      {
-        p_room_id: currentRoom.id,
-        p_game_key: gameKey
-      }
-    );
+  hideMessage();
 
+  try {
+    const { error } = await db.rpc("select_cardly_game", {
+      p_room_id: currentRoom.id,
+      p_game_key: gameKey
+    });
     if (error) throw error;
 
     await refreshRoom();
     showLobby();
-
   } catch (error) {
     showMessage("Kunde inte välja spel: " + error.message);
   }
@@ -1576,19 +952,13 @@ async function selectGame(gameKey) {
 async function copyInvite() {
   if (!currentRoom) return;
 
-  const url =
-    location.origin +
-    location.pathname +
-    "?room=" +
-    currentRoom.code;
+  const url = location.origin + location.pathname + "?room=" + currentRoom.code;
 
   try {
     await navigator.clipboard.writeText(url);
     showMessage("Inbjudningslänken har kopierats!", true);
   } catch {
-    showMessage(
-      "Kunde inte kopiera länken.\nRumskod: " + currentRoom.code
-    );
+    showMessage("Kunde inte kopiera länken.\nRumskod: " + currentRoom.code);
   }
 }
 
@@ -1602,20 +972,25 @@ async function startGame() {
     return;
   }
 
+  hideMessage();
+
   const button = $("startButton");
   button.disabled = true;
 
   try {
-    const result = await gameAction("start");
+    const result = await gameAction("start", {
+      target_score: Number($("targetScore").value)
+    });
 
     stopLobbyPolling();
 
     currentGameState = result.state;
     currentGameVersion = result.version ?? null;
+    selectedCards = [];
+    selectedCard = null;
 
     showScreen("screenGame");
     renderGame();
-
     startGamePolling();
 
   } catch (error) {
@@ -1631,13 +1006,29 @@ async function startGame() {
 // =====================================================
 
 async function getGameState() {
-  if (!currentRoom || busy) return;
+  if (!currentRoom || busy || gameStateFetching) return;
+
+  gameStateFetching = true;
 
   try {
     const result = await gameAction("get_state");
 
+    if (result.room_status) currentRoom.status = result.room_status;
+
     currentGameState = result.state;
     currentGameVersion = result.version;
+
+    // Rensa kortval som inte längre finns på handen.
+    selectedCards = selectedCards.filter((card) =>
+      currentGameState.ownHand.includes(card)
+    );
+
+    if (
+      selectedCard &&
+      !currentGameState.ownHand.includes(selectedCard)
+    ) {
+      selectedCard = null;
+    }
 
     renderGame();
 
@@ -1646,11 +1037,82 @@ async function getGameState() {
       currentGameState.phase === "round_finished"
     ) {
       stopGamePolling();
+      stopAICoordinator();
+    } else if (!gamePollTimer) {
+      startGamePolling();
     }
 
   } catch (error) {
     console.error("Could not load game state:", error);
+  } finally {
+    gameStateFetching = false;
   }
+}
+
+// =====================================================
+// AI COORDINATOR
+// =====================================================
+
+// Endast människan med lägst seat ansvarar för AI-drag.
+// Backendens versionskontroll skyddar dessutom mot samtidiga anrop.
+function isAICoordinator() {
+  const state = currentGameState;
+  if (!state || !Array.isArray(state.players)) return false;
+
+  const humans = state.players
+    .filter((player) => player.type === "human")
+    .sort((a, b) => a.seat - b.seat);
+
+  return humans.length > 0 && humans[0].seat === state.ownSeat;
+}
+
+function startAICoordinator() {
+  stopAICoordinator();
+  lastAIAdvanceAt = Date.now();
+
+  aiTimer = setInterval(async () => {
+    const state = currentGameState;
+
+    if (!state || state.phase !== "playing") return;
+    if (!isAICoordinator()) return;
+    if (busy || aiAdvanceBusy || gameStateFetching) return;
+
+    const currentPlayer = state.players.find(
+      (player) => player.seat === state.currentTurnSeat
+    );
+
+    if (!currentPlayer || currentPlayer.type !== "ai") return;
+    if (Date.now() - lastAIAdvanceAt < 1200) return;
+
+    aiAdvanceBusy = true;
+    lastAIAdvanceAt = Date.now();
+
+    try {
+      const result = await gameAction("advance_ai");
+
+      if (result.state) {
+        currentGameState = result.state;
+        currentGameVersion = result.version;
+        renderGame();
+      }
+
+      if (
+        currentGameState.phase === "finished" ||
+        currentGameState.phase === "round_finished"
+      ) {
+        stopGamePolling();
+        stopAICoordinator();
+      }
+    } catch (error) {
+      // En annan klient kan ha hunnit uppdatera spelet.
+      // Nästa polling hämtar då den senaste versionen.
+      if (!error.message.includes("uppdatera spelet")) {
+        console.error("AI advance:", error);
+      }
+    } finally {
+      aiAdvanceBusy = false;
+    }
+  }, 250);
 }
 
 // =====================================================
@@ -1658,27 +1120,12 @@ async function getGameState() {
 // =====================================================
 
 function cardSymbol(card) {
-  const suits = {
-    C:"♣",
-    D:"♦",
-    S:"♠",
-    H:"♥"
-  };
-
-  return suits[card[0]] || "?";
+  return ({ C:"♣", D:"♦", S:"♠", H:"♥" })[card[0]] || "?";
 }
 
 function cardLabel(card) {
   const rank = Number(card.slice(1));
-
-  const ranks = {
-    11:"J",
-    12:"Q",
-    13:"K",
-    14:"A"
-  };
-
-  return ranks[rank] || String(rank);
+  return ({ 11:"J", 12:"Q", 13:"K", 14:"A" })[rank] || String(rank);
 }
 
 function isRedCard(card) {
@@ -1686,10 +1133,7 @@ function isRedCard(card) {
 }
 
 function playerName(seat) {
-  const player = currentGameState?.players?.find(
-    p => p.seat === seat
-  );
-
+  const player = currentGameState?.players?.find((p) => p.seat === seat);
   return player ? player.name : "Spelare";
 }
 
@@ -1699,7 +1143,8 @@ function renderGame() {
 
   $("gameMeta").textContent =
     "Runda " + state.roundNumber +
-    " · Stick " + Math.min(state.trickNumber, 13);
+    " · Stick " + Math.min(state.trickNumber, 13) +
+    " · Målet " + (state.targetScore || 100) + " poäng";
 
   renderScores();
   renderTable();
@@ -1708,33 +1153,23 @@ function renderGame() {
   renderHistory();
 
   $("roundFinishedPanel").classList.toggle(
-    "hidden",
-    state.phase !== "round_finished"
+    "hidden", state.phase !== "round_finished"
   );
-
   $("gameFinishedPanel").classList.toggle(
-    "hidden",
-    state.phase !== "finished"
+    "hidden", state.phase !== "finished"
   );
 
   if (state.phase === "round_finished") {
-    $("roundFinishedTitle").textContent =
-      "Runda " + state.roundNumber + " är klar";
-
+    $("roundFinishedTitle").textContent = "Runda " + state.roundNumber + " är klar";
     $("roundFinishedText").textContent =
       "Poängen har räknats. Spelledaren kan starta nästa runda.";
-
     $("nextRoundButton").classList.toggle("hidden", !isHost());
   }
 
   if (state.phase === "finished") {
-    const winner = [...state.players].sort(
-      (a, b) => a.score - b.score
-    )[0];
-
+    const winner = [...state.players].sort((a, b) => a.score - b.score)[0];
     $("gameFinishedText").textContent =
-      "Vinnare: " + winner.name +
-      " med " + winner.score + " poäng.";
+      "Vinnare: " + winner.name + " med " + winner.score + " poäng.";
   }
 }
 
@@ -1743,13 +1178,14 @@ function renderScores() {
   const grid = $("scoreGrid");
   grid.innerHTML = "";
 
-  state.players.forEach(player => {
+  state.players.forEach((player) => {
     const card = document.createElement("div");
     card.className = "score-card";
 
-    if (player.seat === state.currentTurnSeat) {
-      card.classList.add("current");
-    }
+    if (
+      state.phase === "playing" &&
+      player.seat === state.currentTurnSeat
+    ) card.classList.add("current");
 
     const name = document.createElement("div");
     name.className = "score-name";
@@ -1770,20 +1206,17 @@ function renderScores() {
 
 function renderTable() {
   const state = currentGameState;
-
   const players = $("tablePlayers");
   players.innerHTML = "";
 
-  state.players.forEach(player => {
+  state.players.forEach((player) => {
     const item = document.createElement("div");
     item.className = "table-player";
 
     if (
       state.phase === "playing" &&
       player.seat === state.currentTurnSeat
-    ) {
-      item.classList.add("active");
-    }
+    ) item.classList.add("active");
 
     const name = document.createElement("strong");
     name.textContent = player.name;
@@ -1798,9 +1231,7 @@ function renderTable() {
     if (
       state.phase === "playing" &&
       player.seat === state.currentTurnSeat
-    ) {
-      marker.textContent = "●";
-    }
+    ) marker.textContent = "●";
 
     item.append(name, count, marker);
     players.appendChild(item);
@@ -1817,12 +1248,11 @@ function renderTable() {
     return;
   }
 
-  state.trick.forEach(item => {
+  state.trick.forEach((item) => {
     const wrapper = document.createElement("div");
 
     const card = document.createElement("div");
-    card.className =
-      "played-card" + (isRedCard(item.card) ? " red" : "");
+    card.className = "played-card" + (isRedCard(item.card) ? " red" : "");
 
     const rank = document.createElement("div");
     rank.className = "rank";
@@ -1846,11 +1276,10 @@ function renderTable() {
 function renderHand() {
   const state = currentGameState;
   const hand = $("hand");
-
   hand.innerHTML = "";
 
   const cards = [...(state.ownHand || [])].sort((a, b) => {
-    const order = {C:0,D:1,S:2,H:3};
+    const order = { C:0, D:1, S:2, H:3 };
     return order[a[0]] - order[b[0]] ||
       Number(a.slice(1)) - Number(b.slice(1));
   });
@@ -1859,18 +1288,19 @@ function renderHand() {
 
   const passing = state.phase === "passing";
   const playing = state.phase === "playing";
+  const ownTurn = playing && state.currentTurnSeat === state.ownSeat;
+
+  $("passControls").classList.toggle("hidden", !passing);
+  $("playControls").classList.toggle("hidden", !playing);
+
+  $("turnInfo").classList.remove("good");
 
   if (!passing && !playing) {
     $("passControls").classList.add("hidden");
     $("playControls").classList.add("hidden");
+    $("turnInfo").textContent = "";
     return;
   }
-
-  const ownTurn =
-    playing && state.currentTurnSeat === state.ownSeat;
-
-  $("passControls").classList.toggle("hidden", !passing);
-  $("playControls").classList.toggle("hidden", !playing);
 
   if (passing && state.passed) {
     $("turnInfo").textContent =
@@ -1891,10 +1321,9 @@ function renderHand() {
     $("playButton").disabled = true;
   }
 
-  cards.forEach(cardValue => {
+  cards.forEach((cardValue) => {
     const button = document.createElement("button");
-    button.className =
-      "hand-card" + (isRedCard(cardValue) ? " red" : "");
+    button.className = "hand-card" + (isRedCard(cardValue) ? " red" : "");
 
     const selected = passing
       ? selectedCards.includes(cardValue)
@@ -1912,25 +1341,17 @@ function renderHand() {
 
     button.append(rank, suit);
 
-    const isStarter =
-      state.firstTrick &&
-      cardValue === (state.players.length === 4 ? "C2" : "C3");
+    const starter = state.players.length === 4 ? "C2" : "C3";
+    const isStarter = state.firstTrick && cardValue === starter;
 
-    if (passing && (state.passed || isStarter || busy)) {
-      button.disabled = true;
-    }
-
-    if (playing && (!ownTurn || busy)) {
-      button.disabled = true;
-    }
+    if (passing && (state.passed || isStarter || busy)) button.disabled = true;
+    if (playing && (!ownTurn || busy)) button.disabled = true;
 
     button.onclick = () => {
       if (passing) {
         togglePassCard(cardValue);
       } else if (playing) {
-        selectedCard = selectedCard === cardValue
-          ? null
-          : cardValue;
+        selectedCard = selectedCard === cardValue ? null : cardValue;
         renderGame();
       }
     };
@@ -1952,8 +1373,10 @@ function renderGameStatus() {
     if (state.currentTurnSeat === state.ownSeat) {
       status.textContent = "Din tur – välj ett kort att spela.";
     } else {
-      status.textContent =
-        "Väntar på " + playerName(state.currentTurnSeat) + ".";
+      const player = state.players.find((p) => p.seat === state.currentTurnSeat);
+      status.textContent = player?.type === "ai"
+        ? player.name + " tänker..."
+        : "Väntar på " + playerName(state.currentTurnSeat) + ".";
     }
   } else if (state.phase === "round_finished") {
     status.textContent = "Rundan är färdig.";
@@ -1975,12 +1398,11 @@ function renderHistory() {
 
   [...state.history].reverse().forEach((trick, index) => {
     const row = document.createElement("div");
-
     row.textContent =
       "Stick " + (state.history.length - index) +
       ": " + playerName(trick.winner) +
-      " vann · " +
-      trick.cards.map(card => cardLabel(card) + cardSymbol(card)).join(" ");
+      " tog sticket · " +
+      trick.cards.map((card) => cardLabel(card) + cardSymbol(card)).join(" ");
 
     history.appendChild(row);
   });
@@ -1996,13 +1418,12 @@ function togglePassCard(card) {
   const max = currentGameState.passCount;
 
   if (selectedCards.includes(card)) {
-    selectedCards = selectedCards.filter(item => item !== card);
+    selectedCards = selectedCards.filter((item) => item !== card);
   } else {
     if (selectedCards.length >= max) {
       showMessage("Du kan bara välja " + max + " kort.");
       return;
     }
-
     selectedCards.push(card);
   }
 
@@ -2017,25 +1438,25 @@ async function submitPass() {
   if (busy) return;
 
   const state = currentGameState;
-
   if (selectedCards.length !== state.passCount) {
     showMessage("Välj exakt " + state.passCount + " kort.");
     return;
   }
 
+  hideMessage();
   busy = true;
   $("passButton").disabled = true;
 
   try {
-    const result = await gameAction("pass", {
-      cards: [...selectedCards]
-    });
+    const result = await gameAction("pass", { cards:[...selectedCards] });
 
     currentGameState = result.state;
+    currentGameVersion = result.version ?? currentGameVersion;
     selectedCards = [];
+    selectedCard = null;
 
+    hideMessage();
     renderGame();
-
   } catch (error) {
     showMessage("Kunde inte byta kort: " + error.message);
   } finally {
@@ -2051,19 +1472,19 @@ async function submitPass() {
 async function playSelectedCard() {
   if (busy || !selectedCard) return;
 
+  hideMessage();
   busy = true;
   $("playButton").disabled = true;
 
   try {
-    const result = await gameAction("play", {
-      card: selectedCard
-    });
+    const result = await gameAction("play", { card:selectedCard });
 
     currentGameState = result.state;
+    currentGameVersion = result.version ?? currentGameVersion;
     selectedCard = null;
 
+    hideMessage();
     renderGame();
-
   } catch (error) {
     showMessage("Kunde inte spela kortet: " + error.message);
   } finally {
@@ -2079,6 +1500,7 @@ async function playSelectedCard() {
 async function nextRound() {
   if (!isHost() || busy) return;
 
+  hideMessage();
   busy = true;
   $("nextRoundButton").disabled = true;
 
@@ -2086,12 +1508,13 @@ async function nextRound() {
     const result = await gameAction("next_round");
 
     currentGameState = result.state;
+    currentGameVersion = result.version ?? currentGameVersion;
     selectedCards = [];
     selectedCard = null;
 
+    hideMessage();
     renderGame();
     startGamePolling();
-
   } catch (error) {
     showMessage("Kunde inte starta nästa runda: " + error.message);
   } finally {
@@ -2106,12 +1529,14 @@ async function nextRound() {
 // =====================================================
 
 function showGameInfo() {
+  const target = currentGameState?.targetScore || 100;
+
   showMessage(
     "Hjärter:\n" +
     "• Varje hjärter ger 1 poäng.\n" +
     "• Spader dam ger 13 poäng.\n" +
     "• Den som tar alla poäng får 0, övriga får 26.\n" +
-    "• Först till 100 poäng avslutar spelet.\n" +
+    "• Spelet avslutas när någon når " + target + " poäng.\n" +
     "• Fyra spelare: 3 kort byts.\n" +
     "• Fem spelare: 2 kort byts."
   );

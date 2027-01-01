@@ -2,493 +2,500 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101116">
-  <title>Cardly – Play together</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101116">
+<title>Cardly – Play together</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#101116;
+  --panel:#191b23;
+  --panel2:#222530;
+  --border:#303440;
+  --text:#f5f5f7;
+  --muted:#9297a5;
+  --accent:#9c83ff;
+  --accent2:#7658e8;
+  --green:#70d6a0;
+  --red:#ff7777;
+}
 
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #101116;
-      --panel: #191b23;
-      --panel2: #20232d;
-      --border: #303440;
-      --text: #f5f5f7;
-      --muted: #9297a5;
-      --accent: #9c83ff;
-      --accent2: #7658e8;
-      --green: #70d6a0;
-      --red: #ff7777;
-    }
+* { box-sizing:border-box; }
 
-    * { box-sizing: border-box; }
+body {
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% -20%,#29213e 0%,transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(ellipse at 50% -20%, #29213e 0%, transparent 55%),
-        var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
+button,input { font:inherit; }
+button { cursor:pointer; transition:.18s ease; }
+button:disabled { cursor:not-allowed; opacity:.4; }
 
-    button, input { font: inherit; }
+.app {
+  width:100%;
+  max-width:760px;
+  margin:auto;
+  padding:22px 18px 60px;
+}
 
-    button {
-      cursor: pointer;
-      border: 0;
-      transition: .18s ease;
-    }
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:40px;
+}
 
-    button:disabled {
-      cursor: not-allowed;
-      opacity: .4;
-    }
+.logo {
+  font-size:26px;
+  font-weight:850;
+  letter-spacing:-1.3px;
+}
 
-    .app {
-      width: 100%;
-      max-width: 760px;
-      margin: auto;
-      padding: 22px 18px 60px;
-    }
+.logo span { color:var(--accent); }
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 42px;
-    }
+.tagline {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:2px;
+}
 
-    .logo {
-      font-size: 25px;
-      font-weight: 850;
-      letter-spacing: -1.3px;
-    }
+.status {
+  color:var(--green);
+  font-size:12px;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
 
-    .logo span { color: var(--accent); }
+.dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+}
 
-    .tagline {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 2px;
-    }
+.screen { display:none; }
+.screen.active { display:block; }
 
-    .status {
-      color: var(--green);
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
+.eyebrow {
+  color:var(--accent);
+  text-transform:uppercase;
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:1.5px;
+  margin-bottom:12px;
+}
 
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-    }
+h1 {
+  font-size:clamp(30px,7vw,43px);
+  letter-spacing:-1.8px;
+  line-height:1.08;
+  margin:0 0 12px;
+}
 
-    .screen { display: none; }
-    .screen.active { display: block; }
+h2 {
+  font-size:22px;
+  letter-spacing:-.5px;
+  margin:0 0 8px;
+}
 
-    .eyebrow {
-      color: var(--accent);
-      text-transform: uppercase;
-      font-size: 11px;
-      font-weight: 750;
-      letter-spacing: 1.5px;
-      margin-bottom: 12px;
-    }
+.subtitle {
+  color:var(--muted);
+  line-height:1.55;
+  margin:0 0 28px;
+  font-size:14px;
+}
 
-    h1 {
-      font-size: clamp(30px, 7vw, 43px);
-      letter-spacing: -1.8px;
-      line-height: 1.08;
-      margin: 0 0 12px;
-    }
+.panel {
+  background:rgba(25,27,35,.94);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:22px;
+  margin-bottom:15px;
+}
 
-    h2 {
-      font-size: 22px;
-      letter-spacing: -.5px;
-      margin: 0 0 8px;
-    }
+.panel h3 {
+  font-size:16px;
+  margin:0 0 7px;
+}
 
-    .subtitle {
-      color: var(--muted);
-      line-height: 1.55;
-      margin: 0 0 28px;
-      font-size: 14px;
-    }
+.panel p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  margin:0 0 18px;
+}
 
-    .panel {
-      background: rgba(25,27,35,.94);
-      border: 1px solid var(--border);
-      border-radius: 19px;
-      padding: 22px;
-      margin-bottom: 15px;
-    }
+label {
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin:15px 0 7px;
+}
 
-    .panel h3 {
-      font-size: 16px;
-      margin: 0 0 7px;
-    }
+input {
+  width:100%;
+  background:#11131a;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:14px;
+  color:white;
+  outline:none;
+}
 
-    .panel p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.5;
-      margin: 0 0 18px;
-    }
+input:focus { border-color:var(--accent); }
 
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin: 15px 0 7px;
-    }
+.button {
+  width:100%;
+  padding:14px 17px;
+  border-radius:11px;
+  background:var(--accent);
+  color:#15111f;
+  font-weight:750;
+  margin-top:15px;
+}
 
-    input {
-      width: 100%;
-      background: #11131a;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 14px;
-      color: white;
-      outline: none;
-    }
+.button:hover:not(:disabled) { background:#b09cff; }
 
-    input:focus { border-color: var(--accent); }
+.button.secondary {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--text);
+}
 
-    .button {
-      width: 100%;
-      padding: 14px 17px;
-      border-radius: 11px;
-      background: var(--accent);
-      color: #15111f;
-      font-weight: 750;
-      margin-top: 15px;
-    }
+.button.secondary:hover:not(:disabled) {
+  background:#2b2e3b;
+}
 
-    .button:hover { background: #b09cff; }
+.button.ghost {
+  background:transparent;
+  color:var(--muted);
+  border:1px solid var(--border);
+}
 
-    .button.secondary {
-      background: var(--panel2);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
+.message {
+  display:none;
+  padding:12px 14px;
+  border-radius:10px;
+  background:#30252b;
+  border:1px solid #68404b;
+  color:#ffaaaa;
+  font-size:12px;
+  line-height:1.5;
+  margin-bottom:15px;
+  white-space:pre-wrap;
+}
 
-    .button.secondary:hover { background: #2b2e3b; }
+.message.show { display:block; }
 
-    .button.small {
-      width: auto;
-      padding: 10px 13px;
-      margin: 0;
-      font-size: 12px;
-    }
+.message.success {
+  background:#1d3329;
+  color:#9be7ba;
+  border-color:#315b43;
+}
 
-    .button.ghost {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
+.divider {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#686e7c;
+  font-size:11px;
+  margin:22px 0;
+}
 
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: #686e7c;
-      font-size: 11px;
-      margin: 22px 0;
-    }
+.divider:before,.divider:after {
+  content:"";
+  height:1px;
+  flex:1;
+  background:var(--border);
+}
 
-    .divider::before, .divider::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      background: var(--border);
-    }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
+.game-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:17px;
+  text-align:left;
+  color:var(--text);
+  min-height:145px;
+  position:relative;
+}
 
-    .game-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 17px;
-      text-align: left;
-      color: var(--text);
-      min-height: 145px;
-      position: relative;
-    }
+.game-card.available {
+  border-color:#7259c4;
+  background:linear-gradient(145deg,#29233d,#191b23);
+}
 
-    .game-card.available {
-      border-color: #7259c4;
-      background: linear-gradient(145deg, #29233d, #191b23);
-    }
+.game-card.available:active { transform:scale(.98); }
 
-    .game-card.available:active { transform: scale(.98); }
+.game-card.selected {
+  border:2px solid var(--accent);
+  background:linear-gradient(145deg,#352b50,#191b23);
+}
 
-    .game-card .emoji {
-      font-size: 27px;
-      display: block;
-      margin-bottom: 14px;
-    }
+.game-card .emoji {
+  font-size:27px;
+  display:block;
+  margin-bottom:14px;
+}
 
-    .game-card strong {
-      display: block;
-      font-size: 15px;
-      margin-bottom: 5px;
-    }
+.game-card strong {
+  display:block;
+  font-size:15px;
+  margin-bottom:5px;
+}
 
-    .game-card small {
-      color: var(--muted);
-      font-size: 11px;
-    }
+.game-card small {
+  color:var(--muted);
+  font-size:11px;
+}
 
-    .game-card .soon {
-      position: absolute;
-      top: 12px;
-      right: 10px;
-      color: #a4a8b4;
-      font-size: 9px;
-      background: #303440;
-      border-radius: 20px;
-      padding: 5px 7px;
-    }
+.game-card .soon {
+  position:absolute;
+  top:12px;
+  right:10px;
+  color:#a4a8b4;
+  font-size:9px;
+  background:#303440;
+  border-radius:20px;
+  padding:5px 7px;
+}
 
-    .room-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
+.room-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  margin-bottom:22px;
+}
 
-    .room-code {
-      background: #11131a;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 15px;
-      text-align: center;
-      min-width: 115px;
-    }
+.room-code {
+  background:#11131a;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 15px;
+  text-align:center;
+  min-width:115px;
+}
 
-    .room-code small {
-      display: block;
-      color: var(--muted);
-      font-size: 10px;
-      margin-bottom: 5px;
-    }
+.room-code small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:5px;
+}
 
-    .room-code strong {
-      font-size: 21px;
-      letter-spacing: 3px;
-    }
+.room-code strong {
+  font-size:21px;
+  letter-spacing:3px;
+}
 
-    .member {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--border);
-    }
+.member {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+}
 
-    .member:last-child { border-bottom: 0; }
+.member:last-child { border-bottom:0; }
 
-    .member-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
+.member-left {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
 
-    .avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      display: grid;
-      place-items: center;
-      background: #30294a;
-      color: #c2b2ff;
-      font-weight: 800;
-      font-size: 13px;
-    }
+.avatar {
+  width:35px;
+  height:35px;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  background:#30294a;
+  color:#c2b2ff;
+  font-weight:800;
+  font-size:13px;
+}
 
-    .member-name { font-size: 13px; font-weight: 650; }
+.member-name { font-size:13px; font-weight:650; }
 
-    .host-tag {
-      color: #c2b2ff;
-      background: #30294a;
-      border-radius: 20px;
-      padding: 5px 8px;
-      font-size: 10px;
-    }
+.host-tag {
+  color:#c2b2ff;
+  background:#30294a;
+  border-radius:20px;
+  padding:5px 8px;
+  font-size:10px;
+}
 
-    .seat-info {
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 12px;
-    }
+.seat-info {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:12px;
+}
 
-    .progress {
-      height: 6px;
-      border-radius: 10px;
-      background: #303440;
-      overflow: hidden;
-    }
+.selected-game {
+  display:flex;
+  gap:13px;
+  align-items:center;
+  background:#29233d;
+  border:1px solid #7259c4;
+  padding:15px;
+  border-radius:13px;
+  margin-bottom:18px;
+}
 
-    .progress-fill {
-      height: 100%;
-      background: var(--accent);
-      transition: width .2s;
-    }
+.selected-game .emoji { font-size:28px; }
 
-    .message {
-      display: none;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #30252b;
-      border: 1px solid #68404b;
-      color: #ffaaaa;
-      font-size: 12px;
-      line-height: 1.5;
-      margin-bottom: 15px;
-    }
+.selected-game strong { font-size:14px; }
 
-    .message.show { display: block; }
+.selected-game small {
+  display:block;
+  color:#b4abc9;
+  margin-top:4px;
+  font-size:11px;
+}
 
-    .muted { color: var(--muted); }
+.info-line {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+  margin-top:12px;
+}
 
-    .back {
-      color: var(--muted);
-      background: none;
-      padding: 0;
-      font-size: 12px;
-      margin-bottom: 22px;
-    }
+.info-line.good { color:var(--green); }
+.info-line.bad { color:var(--red); }
 
-    .back:hover { color: white; }
+.back {
+  color:var(--muted);
+  background:none;
+  padding:0;
+  font-size:12px;
+  margin-bottom:22px;
+}
 
-    .selected-game {
-      display: flex;
-      gap: 13px;
-      align-items: center;
-      background: #29233d;
-      border: 1px solid #7259c4;
-      padding: 15px;
-      border-radius: 13px;
-      margin-bottom: 18px;
-    }
+.back:hover { color:white; }
 
-    .selected-game .emoji { font-size: 28px; }
-    .selected-game strong { font-size: 14px; }
-    .selected-game small {
-      display: block;
-      color: #b4abc9;
-      margin-top: 4px;
-      font-size: 11px;
-    }
+.hidden { display:none !important; }
 
-    footer {
-      text-align: center;
-      color: #646977;
-      font-size: 11px;
-      margin-top: 45px;
-    }
+footer {
+  text-align:center;
+  color:#646977;
+  font-size:11px;
+  margin-top:45px;
+}
 
-    @media (max-width: 430px) {
-      .app { padding: 18px 14px 45px; }
-      header { margin-bottom: 34px; }
-      .panel { padding: 18px; }
-      .grid { gap: 9px; }
-      .game-card { padding: 13px; }
-    }
-  </style>
+@media(max-width:430px) {
+  .app { padding:18px 14px 45px; }
+  header { margin-bottom:34px; }
+  .panel { padding:18px; }
+  .grid { gap:9px; }
+  .game-card { padding:13px; }
+}
+</style>
 </head>
 
 <body>
 <div class="app">
 
-  <header>
-    <div>
-      <div class="logo">card<span>ly</span></div>
-      <div class="tagline">Play together.</div>
-    </div>
-    <div class="status">
-      <span class="dot"></span>
-      <span id="connectionStatus">Ansluter</span>
-    </div>
-  </header>
+<header>
+  <div>
+    <div class="logo">card<span>ly</span></div>
+    <div class="tagline">Play together.</div>
+  </div>
 
-  <div id="message" class="message"></div>
+  <div class="status">
+    <span class="dot"></span>
+    <span id="connectionStatus">Ansluter</span>
+  </div>
+</header>
 
-  <!-- SCREEN 1: CREATE OR JOIN ROOM -->
-  <section id="screenHome" class="screen active">
-    <div class="eyebrow">Välkommen till Cardly</div>
-    <h1>Spela tillsammans.</h1>
-    <p class="subtitle">
-      Skapa ett spelrum eller anslut till ett rum med en kod.
-      Välj sedan vilket spel ni vill spela.
-    </p>
-
-    <div class="panel">
-      <h3>Skapa spelrum</h3>
-      <p>Starta ett nytt rum och bjud in dina vänner.</p>
-
-      <label for="createName">Ditt spelarnamn</label>
-      <input id="createName" maxlength="20" placeholder="Ditt namn">
-
-      <label for="playerLimit">Antal spelare</label>
-      <div class="grid">
-        <button class="button secondary" id="limit4" type="button"
-          onclick="setPlayerLimit(4)">4 spelare</button>
-        <button class="button" id="limit5" type="button"
-          onclick="setPlayerLimit(5)">5 spelare</button>
-      </div>
-
-      <button class="button" onclick="createRoom()">Skapa spelrum</button>
-    </div>
-
-    <div class="divider">ELLER</div>
-
-    <div class="panel">
-      <h3>Anslut till spelrum</h3>
-      <p>Ange rumskoden du fått från spelledaren.</p>
-
-      <label for="joinName">Ditt spelarnamn</label>
-      <input id="joinName" maxlength="20" placeholder="Ditt namn">
-
-      <label for="joinCode">Rumskod</label>
-      <input id="joinCode" maxlength="6" placeholder="ABC123"
-        style="text-transform:uppercase;letter-spacing:3px">
-
-      <button class="button secondary" onclick="joinRoom()">Anslut till rum</button>
-    </div>
-  </section>
+<div id="message" class="message"></div>
 
 
-  <!-- SCREEN 2: GAME SELECTION -->
-  <section id="screenGames" class="screen">
-    <button class="back" onclick="goToHome()">← Till startsidan</button>
+<!-- =================================================
+     HOME
+================================================== -->
 
-    <div class="eyebrow">Steg 2 av 3</div>
-    <h1>Välj spel.</h1>
-    <p class="subtitle">
-      Välj vilket spel ni vill spela i rummet.
-      Fler spel kommer att läggas till.
-    </p>
+<section id="screenHome" class="screen active">
+
+  <div class="eyebrow">Välkommen till Cardly</div>
+  <h1>Spela tillsammans.</h1>
+
+  <p class="subtitle">
+    Skapa ett spelrum eller anslut till ett befintligt rum.
+    Välj sedan vilket spel ni vill spela.
+  </p>
+
+  <div class="panel">
+    <h3>Skapa spelrum</h3>
+    <p>Starta ett nytt rum och bjud in dina vänner.</p>
+
+    <label for="createName">Ditt spelarnamn</label>
+    <input id="createName" maxlength="20" placeholder="Ditt namn">
+
+    <button class="button" id="createButton" onclick="createRoom()">
+      Skapa spelrum
+    </button>
+  </div>
+
+  <div class="divider">ELLER</div>
+
+  <div class="panel">
+    <h3>Anslut till spelrum</h3>
+    <p>Ange rumskoden du fått från spelledaren.</p>
+
+    <label for="joinName">Ditt spelarnamn</label>
+    <input id="joinName" maxlength="20" placeholder="Ditt namn">
+
+    <label for="joinCode">Rumskod</label>
+    <input id="joinCode" maxlength="6" placeholder="ABC123"
+      style="text-transform:uppercase;letter-spacing:3px">
+
+    <button class="button secondary" id="joinButton" onclick="joinRoom()">
+      Anslut till rum
+    </button>
+  </div>
+
+</section>
+
+
+<!-- =================================================
+     GAME SELECTION
+================================================== -->
+
+<section id="screenGames" class="screen">
+
+  <div class="eyebrow">Spelval</div>
+  <h1>Välj spel.</h1>
+
+  <p class="subtitle">
+    Som spelledare väljer du vilket spel ni ska spela.
+    Övriga spelare väntar i lobbyn.
+  </p>
+
+  <div id="hostGameSelection">
 
     <div class="grid">
-      <button class="game-card available" onclick="selectGame('hearts')">
+
+      <button class="game-card available"
+        onclick="selectGame('hearts')">
         <span class="emoji">♥️</span>
         <strong>Hjärter</strong>
         <small>4–5 spelare · Strategi</small>
@@ -528,592 +535,655 @@
         <strong>Finns i sjön</strong>
         <small>Klassiskt kortspel</small>
       </button>
+
     </div>
 
-    <div class="panel" style="margin-top:20px">
-      <h3>Spelrum</h3>
-      <p id="gameRoomInfo">Laddar rum...</p>
-      <button class="button secondary" onclick="showLobby()">
-        Till spellobbyn
-      </button>
-    </div>
-  </section>
+  </div>
 
-
-  <!-- SCREEN 3: LOBBY -->
-  <section id="screenLobby" class="screen">
-    <button class="back" onclick="showGameSelection()">← Till spelval</button>
-
-    <div class="eyebrow">Steg 3 av 3 · Spellobby</div>
-
-    <div class="room-header">
-      <div>
-        <h1 id="lobbyTitle">Spellobby</h1>
-        <p class="subtitle" style="margin:8px 0 0">
-          Vänta på att alla spelare ansluter.
-        </p>
-      </div>
-
-      <div class="room-code">
-        <small>RUMSKOD</small>
-        <strong id="lobbyCode">------</strong>
-      </div>
-    </div>
-
-    <div class="selected-game">
-      <span class="emoji">♥️</span>
-      <div>
-        <strong>Hjärter</strong>
-        <small>Valt spel · 4 eller 5 spelare</small>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="seat-info">
-        <span>Spelare i rummet</span>
-        <span id="seatCount">0 / 4</span>
-      </div>
-
-      <div class="progress">
-        <div id="seatProgress" class="progress-fill" style="width:0%"></div>
-      </div>
-
-      <div id="memberList" style="margin-top:16px"></div>
-    </div>
-
-    <button class="button secondary" onclick="copyInvite()">
-      Kopiera inbjudningslänk
-    </button>
-
-    <button id="startButton" class="button" onclick="startGame()" disabled>
-      Väntar på spelare
-    </button>
-
-    <p class="muted" id="startInfo"
-      style="font-size:11px;text-align:center;margin-top:12px">
-      Spelledaren kan starta när rummet är fullt.
+  <div id="nonHostGameMessage" class="panel hidden">
+    <h3>Väntar på spelledaren</h3>
+    <p>
+      Spelledaren väljer vilket spel ni ska spela.
+      Du kan se vilket spel som valts i spellobbyn.
     </p>
-  </section>
+  </div>
+
+  <button class="button secondary" onclick="showLobby()">
+    Till spellobbyn
+  </button>
+
+</section>
 
 
-  <!-- SCREEN 4: GAME PLACEHOLDER -->
-  <section id="screenGame" class="screen">
-    <div class="eyebrow">Cardly · Hjärter</div>
-    <h1>Spelet förbereds.</h1>
-    <p class="subtitle">
-      Spelmotorn kopplas in i nästa utvecklingssteg.
-    </p>
-    <div class="panel">
-      <h3>Hjärter</h3>
-      <p>
-        Nästa steg är kortutdelning, kortbyte, spelordning,
-        stickhantering och poängräkning.
+<!-- =================================================
+     LOBBY
+================================================== -->
+
+<section id="screenLobby" class="screen">
+
+  <div class="eyebrow">Spellobby</div>
+
+  <div class="room-header">
+    <div>
+      <h1>Spelrum.</h1>
+      <p class="subtitle" style="margin:8px 0 0">
+        Bjud in vänner och välj ett spel.
       </p>
     </div>
-  </section>
 
-  <footer>
-    CARDLY · PLAY TOGETHER
-  </footer>
+    <div class="room-code">
+      <small>RUMSKOD</small>
+      <strong id="lobbyCode">------</strong>
+    </div>
+  </div>
+
+  <div id="selectedGamePanel" class="selected-game hidden">
+    <span class="emoji" id="selectedGameEmoji">♥️</span>
+    <div>
+      <strong id="selectedGameName">Hjärter</strong>
+      <small id="selectedGameDescription">4–5 spelare</small>
+    </div>
+  </div>
+
+  <div id="noGamePanel" class="panel">
+    <h3>Inget spel valt ännu</h3>
+    <p>
+      Spelledaren behöver välja ett spel innan ni kan börja.
+    </p>
+  </div>
+
+  <div class="panel">
+
+    <div class="seat-info">
+      <span>Spelare i rummet</span>
+      <span id="memberCount">0 spelare</span>
+    </div>
+
+    <div id="memberList"></div>
+
+  </div>
+
+  <button class="button secondary" onclick="copyInvite()">
+    Kopiera inbjudningslänk
+  </button>
+
+  <button id="chooseGameButton" class="button secondary"
+    onclick="showGameSelection()">
+    Välj spel
+  </button>
+
+  <button id="startButton" class="button hidden"
+    onclick="startGame()">
+    Starta spel
+  </button>
+
+  <div id="startInfo" class="info-line"></div>
+
+</section>
+
+
+<!-- =================================================
+     GAME PLACEHOLDER
+================================================== -->
+
+<section id="screenGame" class="screen">
+
+  <div class="eyebrow">Cardly · Hjärter</div>
+  <h1>Spelet förbereds.</h1>
+
+  <p class="subtitle">
+    Spelmotorn kopplas in i nästa utvecklingssteg.
+  </p>
+
+  <div class="panel">
+    <h3>Hjärter</h3>
+    <p>
+      Nästa steg är kortutdelning, kortbyte, spelordning,
+      stickhantering och poängräkning.
+    </p>
+  </div>
+
+</section>
+
+<footer>CARDLY · PLAY TOGETHER</footer>
 
 </div>
 
+
 <script>
-  // =====================================================
-  // SUPABASE CONFIGURATION
-  // =====================================================
 
-  const SUPABASE_URL =
-    "https://dbtttrzbbklvzfmkpotf.supabase.co";
+// =====================================================
+// SUPABASE
+// =====================================================
 
-  const SUPABASE_PUBLISHABLE_KEY =
-    "sb_publishable_PoSZNmr3fXfSuyNyxdc_Mg_Wx-BkvnM";
+const SUPABASE_URL =
+  "https://dbtttrzbbklvzfmkpotf.supabase.co";
 
-  const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_PoSZNmr3fXfSuyNyxdc_Mg_Wx-BkvnM";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+
+// =====================================================
+// STATE
+// =====================================================
+
+let currentUser = null;
+let currentRoom = null;
+let currentMember = null;
+let currentMembers = [];
+let realtimeChannel = null;
+let refreshTimer = null;
+
+const games = {
+  hearts: {
+    name: "Hjärter",
+    emoji: "♥️",
+    description: "4–5 spelare · Strategi"
+  }
+};
+
+
+// =====================================================
+// HELPERS
+// =====================================================
+
+function $(id) {
+  return document.getElementById(id);
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  $(id).classList.add("active");
+  hideMessage();
+}
+
+function showMessage(message, success = false) {
+  const element = $("message");
+  element.textContent = message;
+  element.classList.toggle("success", success);
+  element.classList.add("show");
+}
+
+function hideMessage() {
+  $("message").classList.remove("show");
+}
+
+function isHost() {
+  return !!(
+    currentRoom &&
+    currentMember &&
+    currentMember.user_id === currentRoom.host_user_id
   );
+}
 
+function showLobby() {
+  if (!currentRoom) return;
 
-  // =====================================================
-  // APPLICATION STATE
-  // =====================================================
+  showScreen("screenLobby");
+  renderLobby();
+}
 
-  let currentUser = null;
-  let currentRoom = null;
-  let currentMember = null;
-  let currentMembers = [];
-  let playerLimit = 5;
-  let selectedGame = "hearts";
-  let realtimeChannel = null;
-  let refreshTimer = null;
+function showGameSelection() {
+  if (!currentRoom) return;
 
-
-  // =====================================================
-  // UI HELPERS
-  // =====================================================
-
-  function showScreen(id) {
-    document.querySelectorAll(".screen").forEach(screen => {
-      screen.classList.remove("active");
-    });
-
-    document.getElementById(id).classList.add("active");
-    hideMessage();
+  if (!isHost()) {
+    showMessage("Endast spelledaren kan välja spel.");
+    return;
   }
 
-  function showMessage(message) {
-    const element = document.getElementById("message");
-    element.textContent = message;
-    element.classList.add("show");
+  showScreen("screenGames");
+  renderGameSelection();
+}
+
+function renderGameSelection() {
+  $("hostGameSelection").classList.toggle("hidden", !isHost());
+  $("nonHostGameMessage").classList.toggle("hidden", isHost());
+}
+
+
+// =====================================================
+// AUTHENTICATION
+// =====================================================
+
+async function initialize() {
+  try {
+    const { data, error } = await db.auth.getSession();
+
+    if (error) throw error;
+
+    if (data.session) {
+      currentUser = data.session.user;
+    } else {
+      const result = await db.auth.signInAnonymously();
+
+      if (result.error) throw result.error;
+
+      currentUser = result.data.user;
+    }
+
+    $("connectionStatus").textContent = "Ansluten";
+
+    const params = new URLSearchParams(location.search);
+    const roomCode = params.get("room");
+
+    if (roomCode) {
+      $("joinCode").value = roomCode.toUpperCase();
+    }
+
+  } catch (error) {
+    $("connectionStatus").textContent = "Anslutningsfel";
+    showMessage("Kunde inte ansluta: " + error.message);
+  }
+}
+
+
+// =====================================================
+// CREATE ROOM
+// =====================================================
+
+async function createRoom() {
+  hideMessage();
+
+  const displayName = $("createName").value.trim();
+
+  if (!displayName) {
+    showMessage("Ange ditt spelarnamn.");
+    return;
   }
 
-  function hideMessage() {
-    document.getElementById("message").classList.remove("show");
-  }
+  $("createButton").disabled = true;
 
-  function setPlayerLimit(value) {
-    playerLimit = value;
-
-    document.getElementById("limit4").className =
-      value === 4 ? "button" : "button secondary";
-
-    document.getElementById("limit5").className =
-      value === 5 ? "button" : "button secondary";
-  }
-
-  function goToHome() {
-    showScreen("screenHome");
-  }
-
-  function showGameSelection() {
-    showScreen("screenGames");
-    updateGameRoomInfo();
-  }
-
-  function showLobby() {
-    if (!currentRoom) return;
-    showScreen("screenLobby");
-    renderLobby();
-  }
-
-  function updateGameRoomInfo() {
-    if (!currentRoom) return;
-
-    document.getElementById("gameRoomInfo").textContent =
-      "Rum " + currentRoom.code +
-      " · " + currentRoom.player_limit + " spelare";
-  }
-
-
-  // =====================================================
-  // AUTHENTICATION
-  // =====================================================
-
-  async function initialize() {
-    try {
-      const { data, error } = await db.auth.getSession();
-
-      if (error) throw error;
-
-      if (data.session) {
-        currentUser = data.session.user;
-      } else {
-        const result = await db.auth.signInAnonymously();
-
-        if (result.error) throw result.error;
-
-        currentUser = result.data.user;
+  try {
+    const { data, error } = await db.rpc(
+      "create_cardly_room",
+      {
+        p_display_name: displayName
       }
-
-      document.getElementById("connectionStatus").textContent =
-        "Ansluten";
-
-      const urlParams = new URLSearchParams(location.search);
-      const roomCode = urlParams.get("room");
-
-      if (roomCode) {
-        document.getElementById("joinCode").value =
-          roomCode.toUpperCase();
-      }
-
-    } catch (error) {
-      document.getElementById("connectionStatus").textContent =
-        "Anslutningsfel";
-
-      showMessage(
-        "Kunde inte ansluta till Cardly: " + error.message
-      );
-    }
-  }
-
-
-  // =====================================================
-  // CREATE ROOM
-  // =====================================================
-
-  async function createRoom() {
-    hideMessage();
-
-    const displayName =
-      document.getElementById("createName").value.trim();
-
-    if (!displayName) {
-      showMessage("Ange ditt spelarnamn.");
-      return;
-    }
-
-    try {
-      const { data, error } = await db.rpc(
-        "create_cardly_room",
-        {
-          p_display_name: displayName,
-          p_player_limit: playerLimit
-        }
-      );
-
-      if (error) throw error;
-
-      currentRoom = data.room;
-      currentMember = data.member;
-
-      await enterRoom();
-
-    } catch (error) {
-      showMessage("Kunde inte skapa spelrum: " + error.message);
-    }
-  }
-
-
-  // =====================================================
-  // JOIN ROOM
-  // =====================================================
-
-  async function joinRoom() {
-    hideMessage();
-
-    const displayName =
-      document.getElementById("joinName").value.trim();
-
-    const code =
-      document.getElementById("joinCode").value.trim().toUpperCase();
-
-    if (!displayName) {
-      showMessage("Ange ditt spelarnamn.");
-      return;
-    }
-
-    if (code.length !== 6) {
-      showMessage("Rumskoden måste vara sex tecken.");
-      return;
-    }
-
-    try {
-      const { data, error } = await db.rpc(
-        "join_cardly_room",
-        {
-          p_code: code,
-          p_display_name: displayName
-        }
-      );
-
-      if (error) throw error;
-
-      currentRoom = data.room;
-      currentMember = data.member;
-
-      await enterRoom();
-
-    } catch (error) {
-      showMessage("Kunde inte ansluta: " + error.message);
-    }
-  }
-
-
-  // =====================================================
-  // ENTER ROOM
-  // =====================================================
-
-  async function enterRoom() {
-    history.replaceState(
-      {},
-      "",
-      location.pathname + "?room=" + currentRoom.code
     );
 
-    await refreshRoom();
+    if (error) throw error;
 
-    subscribeToRoom();
+    currentRoom = data.room;
+    currentMember = data.member;
 
-    showGameSelection();
+    await enterRoom();
+
+  } catch (error) {
+    showMessage("Kunde inte skapa spelrum: " + error.message);
+  } finally {
+    $("createButton").disabled = false;
+  }
+}
+
+
+// =====================================================
+// JOIN ROOM
+// =====================================================
+
+async function joinRoom() {
+  hideMessage();
+
+  const displayName = $("joinName").value.trim();
+  const code = $("joinCode").value.trim().toUpperCase();
+
+  if (!displayName) {
+    showMessage("Ange ditt spelarnamn.");
+    return;
   }
 
-
-  // =====================================================
-  // LOAD ROOM DATA
-  // =====================================================
-
-  async function refreshRoom() {
-    if (!currentRoom) return;
-
-    const { data: room, error: roomError } = await db
-      .from("rooms")
-      .select("*")
-      .eq("id", currentRoom.id)
-      .single();
-
-    if (roomError) throw roomError;
-
-    currentRoom = room;
-
-    const { data: members, error: memberError } = await db
-      .from("room_members")
-      .select("*")
-      .eq("room_id", currentRoom.id)
-      .order("joined_at");
-
-    if (memberError) throw memberError;
-
-    currentMembers = members || [];
-
-    renderLobby();
-    updateGameRoomInfo();
+  if (code.length !== 6) {
+    showMessage("Rumskoden måste vara sex tecken.");
+    return;
   }
 
+  $("joinButton").disabled = true;
 
-  // =====================================================
-  // REALTIME
-  // =====================================================
-
-  function subscribeToRoom() {
-    if (realtimeChannel) {
-      db.removeChannel(realtimeChannel);
-    }
-
-    realtimeChannel = db
-      .channel("cardly-room-" + currentRoom.id)
-
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "room_members",
-          filter: "room_id=eq." + currentRoom.id
-        },
-        () => scheduleRefresh()
-      )
-
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "rooms",
-          filter: "id=eq." + currentRoom.id
-        },
-        () => scheduleRefresh()
-      )
-
-      .subscribe();
-  }
-
-  function scheduleRefresh() {
-    clearTimeout(refreshTimer);
-
-    refreshTimer = setTimeout(async () => {
-      try {
-        await refreshRoom();
-      } catch (error) {
-        console.error("Refresh error:", error);
+  try {
+    const { data, error } = await db.rpc(
+      "join_cardly_room",
+      {
+        p_code: code,
+        p_display_name: displayName
       }
-    }, 250);
+    );
+
+    if (error) throw error;
+
+    currentRoom = data.room;
+    currentMember = data.member;
+
+    await enterRoom();
+
+  } catch (error) {
+    showMessage("Kunde inte ansluta: " + error.message);
+  } finally {
+    $("joinButton").disabled = false;
   }
+}
 
 
-  // =====================================================
-  // RENDER LOBBY
-  // =====================================================
+// =====================================================
+// ENTER ROOM
+// =====================================================
 
-  function renderLobby() {
-    if (!currentRoom) return;
+async function enterRoom() {
+  history.replaceState(
+    {},
+    "",
+    location.pathname + "?room=" + currentRoom.code
+  );
 
-    const count = currentMembers.length;
-    const limit = currentRoom.player_limit;
-    const isHost =
-      currentMember &&
-      currentMember.user_id === currentRoom.host_user_id;
+  await refreshRoom();
 
-    document.getElementById("lobbyCode").textContent =
-      currentRoom.code;
+  subscribeToRoom();
 
-    document.getElementById("lobbyTitle").textContent =
-      "Spellobby";
-
-    document.getElementById("seatCount").textContent =
-      count + " / " + limit;
-
-    document.getElementById("seatProgress").style.width =
-      Math.min(100, count / limit * 100) + "%";
-
-    const list = document.getElementById("memberList");
-    list.innerHTML = "";
-
-    currentMembers.forEach(member => {
-      const row = document.createElement("div");
-      row.className = "member";
-
-      const left = document.createElement("div");
-      left.className = "member-left";
-
-      const avatar = document.createElement("div");
-      avatar.className = "avatar";
-      avatar.textContent =
-        member.display_name.charAt(0).toUpperCase();
-
-      const name = document.createElement("div");
-      name.className = "member-name";
-      name.textContent = member.display_name;
-
-      left.appendChild(avatar);
-      left.appendChild(name);
-
-      if (member.is_host) {
-        const tag = document.createElement("span");
-        tag.className = "host-tag";
-        tag.textContent = "Spelledare";
-        row.appendChild(left);
-        row.appendChild(tag);
-      } else {
-        row.appendChild(left);
-      }
-
-      list.appendChild(row);
-    });
-
-    for (let i = count; i < limit; i++) {
-      const row = document.createElement("div");
-      row.className = "member";
-
-      const left = document.createElement("div");
-      left.className = "member-left";
-
-      const avatar = document.createElement("div");
-      avatar.className = "avatar";
-      avatar.textContent = "+";
-
-      const name = document.createElement("div");
-      name.className = "member-name muted";
-      name.textContent = "Väntar på spelare...";
-
-      left.appendChild(avatar);
-      left.appendChild(name);
-      row.appendChild(left);
-
-      list.appendChild(row);
-    }
-
-    const startButton = document.getElementById("startButton");
-    const startInfo = document.getElementById("startInfo");
-
-    if (isHost) {
-      startButton.disabled = count < limit;
-      startButton.textContent =
-        count < limit ? "Väntar på spelare" : "Starta Hjärter";
-
-      startInfo.textContent =
-        count < limit
-          ? "Du kan starta när alla platser är fyllda."
-          : "Alla spelare är på plats. Du kan starta spelet.";
-    } else {
-      startButton.disabled = true;
-      startButton.textContent = "Väntar på spelledaren";
-
-      startInfo.textContent =
-        "Spelledaren startar spelet när alla är redo.";
-    }
-  }
+  showLobby();
+}
 
 
-  // =====================================================
-  // GAME SELECTION
-  // =====================================================
+// =====================================================
+// REFRESH DATA
+// =====================================================
 
-  function selectGame(gameKey) {
-    if (gameKey !== "hearts") return;
+async function refreshRoom() {
+  if (!currentRoom) return;
 
-    selectedGame = gameKey;
+  const { data: room, error: roomError } = await db
+    .from("rooms")
+    .select("*")
+    .eq("id", currentRoom.id)
+    .single();
 
-    // The current database schema defaults game_key to hearts.
-    // The server-side game selection function will be added
-    // when multiple playable games are introduced.
+  if (roomError) throw roomError;
 
-    showLobby();
-  }
+  currentRoom = room;
 
+  const { data: members, error: memberError } = await db
+    .from("room_members")
+    .select("*")
+    .eq("room_id", currentRoom.id)
+    .order("joined_at");
 
-  // =====================================================
-  // INVITATION LINK
-  // =====================================================
+  if (memberError) throw memberError;
 
-  async function copyInvite() {
-    if (!currentRoom) return;
+  currentMembers = members || [];
 
-    const url =
-      location.origin +
-      location.pathname +
-      "?room=" +
-      currentRoom.code;
+  renderLobby();
+  renderGameSelection();
 
-    try {
-      await navigator.clipboard.writeText(url);
-      showMessage("Inbjudningslänken har kopierats!");
-      document.getElementById("message").style.background =
-        "#1d3329";
-      document.getElementById("message").style.color =
-        "#9be7ba";
-      document.getElementById("message").style.borderColor =
-        "#315b43";
-    } catch {
-      showMessage("Kunde inte kopiera länken. Rumskod: " +
-        currentRoom.code);
-    }
-  }
-
-
-  // =====================================================
-  // START GAME
-  // =====================================================
-
-  function startGame() {
-    if (!currentRoom || !currentMember) return;
-
-    const isHost =
-      currentMember.user_id === currentRoom.host_user_id;
-
-    if (!isHost) {
-      showMessage("Endast spelledaren kan starta spelet.");
-      return;
-    }
-
-    if (currentMembers.length !== currentRoom.player_limit) {
-      showMessage("Alla spelplatser måste vara fyllda.");
-      return;
-    }
-
-    // Placeholder until the secure Hearts game engine
-    // and server-side start RPC are implemented.
-
+  if (currentRoom.status === "playing") {
     showScreen("screenGame");
   }
+}
 
 
-  // =====================================================
-  // INITIALIZE
-  // =====================================================
+// =====================================================
+// REALTIME
+// =====================================================
 
-  setPlayerLimit(5);
-  initialize();
+function subscribeToRoom() {
+  if (realtimeChannel) {
+    db.removeChannel(realtimeChannel);
+  }
+
+  realtimeChannel = db
+    .channel("cardly-room-" + currentRoom.id)
+
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "room_members",
+        filter: "room_id=eq." + currentRoom.id
+      },
+      scheduleRefresh
+    )
+
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "rooms",
+        filter: "id=eq." + currentRoom.id
+      },
+      scheduleRefresh
+    )
+
+    .subscribe();
+}
+
+function scheduleRefresh() {
+  clearTimeout(refreshTimer);
+
+  refreshTimer = setTimeout(async () => {
+    try {
+      await refreshRoom();
+    } catch (error) {
+      console.error("Refresh error:", error);
+    }
+  }, 250);
+}
+
+
+// =====================================================
+// RENDER LOBBY
+// =====================================================
+
+function renderLobby() {
+  if (!currentRoom) return;
+
+  $("lobbyCode").textContent = currentRoom.code;
+  $("memberCount").textContent =
+    currentMembers.length + " spelare";
+
+  const list = $("memberList");
+  list.innerHTML = "";
+
+  currentMembers.forEach(member => {
+    const row = document.createElement("div");
+    row.className = "member";
+
+    const left = document.createElement("div");
+    left.className = "member-left";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent =
+      member.display_name.charAt(0).toUpperCase();
+
+    const name = document.createElement("div");
+    name.className = "member-name";
+    name.textContent = member.display_name;
+
+    left.appendChild(avatar);
+    left.appendChild(name);
+
+    row.appendChild(left);
+
+    if (member.is_host) {
+      const tag = document.createElement("span");
+      tag.className = "host-tag";
+      tag.textContent = "Spelledare";
+      row.appendChild(tag);
+    }
+
+    list.appendChild(row);
+  });
+
+  const selected = currentRoom.game_key;
+  const game = games[selected];
+
+  $("selectedGamePanel").classList.toggle("hidden", !game);
+  $("noGamePanel").classList.toggle("hidden", !!game);
+
+  if (game) {
+    $("selectedGameEmoji").textContent = game.emoji;
+    $("selectedGameName").textContent = game.name;
+    $("selectedGameDescription").textContent = game.description;
+  }
+
+  $("chooseGameButton").classList.toggle("hidden", !isHost());
+
+  const startButton = $("startButton");
+  const startInfo = $("startInfo");
+
+  startButton.classList.add("hidden");
+  startInfo.className = "info-line";
+
+  if (!isHost()) {
+    startInfo.textContent = game
+      ? "Väntar på att spelledaren startar spelet."
+      : "Väntar på att spelledaren väljer ett spel.";
+
+    return;
+  }
+
+  if (!game) {
+    startInfo.textContent = "Välj ett spel för att fortsätta.";
+    return;
+  }
+
+  startButton.classList.remove("hidden");
+
+  if (selected === "hearts") {
+    const count = currentMembers.length;
+
+    if (count < 4) {
+      startButton.disabled = true;
+      startButton.textContent = "Väntar på spelare";
+      startInfo.classList.add("bad");
+      startInfo.textContent =
+        "Hjärter kräver minst 4 spelare. " +
+        (4 - count) + " spelare till behövs.";
+    } else if (count === 4 || count === 5) {
+      startButton.disabled = false;
+      startButton.textContent = "Starta Hjärter";
+      startInfo.classList.add("good");
+      startInfo.textContent =
+        "Perfekt! " + count + " spelare kan spela Hjärter.";
+    } else {
+      startButton.disabled = true;
+      startButton.textContent = "För många spelare";
+      startInfo.classList.add("bad");
+      startInfo.textContent =
+        "Hjärter tillåter högst 5 spelare. " +
+        "Ni behöver minska antalet till 5.";
+    }
+  }
+}
+
+
+// =====================================================
+// SELECT GAME
+// =====================================================
+
+async function selectGame(gameKey) {
+  if (!isHost()) {
+    showMessage("Endast spelledaren kan välja spel.");
+    return;
+  }
+
+  if (!games[gameKey]) {
+    showMessage("Det spelet är inte tillgängligt ännu.");
+    return;
+  }
+
+  try {
+    const { error } = await db.rpc(
+      "select_cardly_game",
+      {
+        p_room_id: currentRoom.id,
+        p_game_key: gameKey
+      }
+    );
+
+    if (error) throw error;
+
+    await refreshRoom();
+    showLobby();
+
+  } catch (error) {
+    showMessage("Kunde inte välja spel: " + error.message);
+  }
+}
+
+
+// =====================================================
+// COPY INVITATION
+// =====================================================
+
+async function copyInvite() {
+  if (!currentRoom) return;
+
+  const url =
+    location.origin +
+    location.pathname +
+    "?room=" +
+    currentRoom.code;
+
+  try {
+    await navigator.clipboard.writeText(url);
+    showMessage("Inbjudningslänken har kopierats!", true);
+  } catch {
+    showMessage(
+      "Kunde inte kopiera länken.\nRumskod: " + currentRoom.code
+    );
+  }
+}
+
+
+// =====================================================
+// START GAME
+// =====================================================
+
+async function startGame() {
+  if (!isHost()) {
+    showMessage("Endast spelledaren kan starta spelet.");
+    return;
+  }
+
+  const button = $("startButton");
+  button.disabled = true;
+
+  try {
+    const { data, error } = await db.rpc(
+      "start_cardly_game",
+      {
+        p_room_id: currentRoom.id
+      }
+    );
+
+    if (error) throw error;
+
+    currentRoom = data.room;
+
+    // Placeholder until the Hearts game engine is implemented.
+    showScreen("screenGame");
+
+  } catch (error) {
+    showMessage("Kunde inte starta spelet: " + error.message);
+    await refreshRoom();
+  } finally {
+    button.disabled = false;
+  }
+}
+
+
+// =====================================================
+// INITIALIZE
+// =====================================================
+
+initialize();
 
 </script>
 </body>

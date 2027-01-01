@@ -1,1 +1,580 @@
-q
+
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Cardly – Play together</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  color-scheme:dark;
+  --bg:#0d1220;
+  --panel:#171f31;
+  --line:#2c3951;
+  --text:#f4f6fb;
+  --muted:#9ba9c0;
+  --blue:#8ea9ff;
+  --green:#80d6b0;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 50% -20%,#26395e 0%,transparent 55%),var(--bg);
+  color:var(--text);
+  font-family:"DM Sans",system-ui,sans-serif;
+  min-height:100vh;
+}
+
+.wrap {
+  width:min(960px,100%);
+  margin:auto;
+  padding:28px 18px 60px;
+}
+
+.top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:54px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:-1.3px;
+}
+
+.mark {
+  width:37px;
+  height:37px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#a8baff,#6e8df1);
+  display:grid;
+  place-items:center;
+  color:#10182b;
+  font-size:21px;
+}
+
+.tag {
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:1.6px;
+  font-weight:700;
+}
+
+.hero {
+  text-align:center;
+  margin-bottom:34px;
+}
+
+.eyebrow {
+  color:var(--blue);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.hero h1 {
+  font-size:clamp(38px,8vw,66px);
+  letter-spacing:-3px;
+  line-height:1.02;
+  margin:12px 0;
+}
+
+.hero p {
+  color:var(--muted);
+  font-size:16px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+
+.card {
+  background:linear-gradient(160deg,#1b263b,#141c2c);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:24px;
+  box-shadow:0 18px 55px #0002;
+}
+
+.card h2 {
+  margin:0 0 7px;
+  font-size:20px;
+}
+
+.sub {
+  color:var(--muted);
+  font-size:13px;
+  margin:0 0 22px;
+}
+
+label {
+  display:block;
+  color:#c5cee0;
+  font-size:12px;
+  font-weight:700;
+  margin:14px 0 7px;
+}
+
+input,select {
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:13px 14px;
+  background:#0f1727;
+  color:var(--text);
+  font:inherit;
+  outline:none;
+}
+
+input:focus,select:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #8ea9ff20;
+}
+
+button {
+  border:0;
+  border-radius:11px;
+  padding:13px 17px;
+  font:700 14px "DM Sans",sans-serif;
+  cursor:pointer;
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:wait;
+}
+
+.primary {
+  background:linear-gradient(135deg,#a8baff,#718ff5);
+  color:#10182b;
+  width:100%;
+  margin-top:18px;
+}
+
+.secondary {
+  background:#293650;
+  color:#eaf0ff;
+  width:100%;
+  margin-top:18px;
+}
+
+.status {
+  margin-top:18px;
+  padding:13px 15px;
+  border-radius:12px;
+  background:#111a2b;
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:13px;
+  display:none;
+}
+
+.status.show { display:block; }
+.status.error { color:#ffb1b8;border-color:#713b49; }
+.status.ok { color:#9ce3c2;border-color:#315e51; }
+
+.room {
+  display:none;
+  margin-top:18px;
+}
+
+.room.show { display:block; }
+
+.room-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.code {
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:4px;
+  color:var(--blue);
+}
+
+.players {
+  display:grid;
+  gap:9px;
+  margin-top:16px;
+}
+
+.player {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#111a2a;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:12px 14px;
+  font-size:14px;
+}
+
+.host {
+  font-size:10px;
+  color:var(--green);
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.note {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.55;
+  margin-top:22px;
+  text-align:center;
+}
+
+.footer {
+  margin-top:40px;
+  text-align:center;
+  color:#71809a;
+  font-size:11px;
+}
+
+@media(max-width:650px) {
+  .grid { grid-template-columns:1fr; }
+  .top { margin-bottom:40px; }
+  .card { padding:20px; }
+  .hero h1 { letter-spacing:-2px; }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">
+    <div class="mark">♠</div>
+    cardly
+  </div>
+  <div class="tag">PLAY TOGETHER</div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">YOUR TABLE IS WAITING</div>
+  <h1>Play together.</h1>
+  <p>Samla vännerna. Vi fixar korten.</p>
+</section>
+
+<main class="grid">
+
+<section class="card">
+  <h2>Skapa spelrum</h2>
+  <p class="sub">Du blir spelledare och bjuder in dina vänner.</p>
+
+  <label for="hostName">Ditt visningsnamn</label>
+  <input id="hostName" maxlength="20" placeholder="Exempel: Alex">
+
+  <label for="playerCount">Antal spelare</label>
+  <select id="playerCount">
+    <option value="4">4 spelare</option>
+    <option value="5">5 spelare</option>
+  </select>
+
+  <button class="primary" id="createBtn">
+    Skapa Hjärter-rum
+  </button>
+</section>
+
+<section class="card">
+  <h2>Gå med i ett rum</h2>
+  <p class="sub">Ange rumskoden du fått av spelledaren.</p>
+
+  <label for="joinName">Ditt visningsnamn</label>
+  <input id="joinName" maxlength="20" placeholder="Ditt namn">
+
+  <label for="roomCode">Rumskod</label>
+  <input id="roomCode" maxlength="6" placeholder="ABC123">
+
+  <button class="secondary" id="joinBtn">
+    Gå med i spel
+  </button>
+</section>
+
+</main>
+
+<div id="status" class="status"></div>
+
+<section id="roomPanel" class="card room">
+
+  <div class="room-head">
+    <div>
+      <div class="sub" style="margin:0 0 5px">
+        DITT SPELRUM
+      </div>
+      <div id="roomCodeDisplay" class="code"></div>
+    </div>
+
+    <button id="copyBtn" class="secondary"
+      style="width:auto;margin:0">
+      Kopiera länk
+    </button>
+  </div>
+
+  <div id="roomMeta" class="sub"
+    style="margin:14px 0 0"></div>
+
+  <div id="players" class="players"></div>
+
+  <div id="hostControls"></div>
+
+</section>
+
+<p class="note">
+  Första versionen innehåller lobby och spelrum.
+  Kortutdelning, Hjärter-regler och AI byggs i nästa steg.
+  <br>
+  Inga konton behövs – spelarna ansluter med ett visningsnamn.
+</p>
+
+<div class="footer">
+  CARDLY · PRIVATE TABLES · FRIENDS ONLY
+</div>
+
+</div>
+
+<script>
+const SUPABASE_URL =
+"https://dbtttrzbbklvzfmkpotf.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_PoSZNmr3fXfSuyNyxdc_Mg_Wx-BkvnM";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+let currentRoom = null;
+let currentMember = null;
+let roomChannel = null;
+
+const $ = id => document.getElementById(id);
+
+function showStatus(message,type="") {
+  const el=$("status");
+  el.textContent=message;
+  el.className="status show "+type;
+}
+
+function cleanName(s) {
+  return (s||"").trim().replace(/\s+/g," ").slice(0,20);
+}
+
+async function ensureGuest() {
+  let {data:{session}}=await db.auth.getSession();
+
+  if(!session) {
+    const r=await db.auth.signInAnonymously();
+
+    if(r.error) throw r.error;
+
+    ({data:{session}}=r);
+  }
+
+  return session.user.id;
+}
+
+async function enterRoom(room,member) {
+  currentRoom=room;
+  currentMember=member;
+
+  $("roomPanel").classList.add("show");
+  $("roomCodeDisplay").textContent=room.code;
+
+  await refreshRoom();
+
+  if(roomChannel) {
+    await db.removeChannel(roomChannel);
+  }
+
+  roomChannel=db.channel("room-"+room.id)
+    .on("postgres_changes",{
+      event:"*",
+      schema:"public",
+      table:"room_members",
+      filter:"room_id=eq."+room.id
+    },refreshRoom)
+    .on("postgres_changes",{
+      event:"UPDATE",
+      schema:"public",
+      table:"rooms",
+      filter:"id=eq."+room.id
+    },refreshRoom)
+    .subscribe();
+}
+
+async function refreshRoom() {
+  if(!currentRoom) return;
+
+  const {data:room,error:re}=await db
+    .from("rooms")
+    .select("*")
+    .eq("id",currentRoom.id)
+    .single();
+
+  if(re) {
+    showStatus(re.message,"error");
+    return;
+  }
+
+  currentRoom=room;
+
+  const {data:members,error}=await db
+    .from("room_members")
+    .select("id,display_name,is_host,joined_at")
+    .eq("room_id",room.id)
+    .order("joined_at");
+
+  if(error) {
+    showStatus(error.message,"error");
+    return;
+  }
+
+  $("roomMeta").textContent=
+    `Hjärter · ${room.player_limit} spelare · ${members.length}/${room.player_limit} anslutna`;
+
+  $("players").innerHTML=members.map(m=>`
+    <div class="player">
+      <span>${escapeHtml(m.display_name)}</span>
+      ${m.is_host
+        ? '<span class="host">SPELLEDARE</span>'
+        : ''}
+    </div>
+  `).join("");
+
+  $("hostControls").innerHTML=
+    room.host_user_id===currentMember.user_id &&
+    room.status==="waiting"
+    ? `<button class="primary" id="startBtn"
+       ${members.length!==room.player_limit?"disabled":""}>
+       Starta spel när alla är här
+       </button>`
+    : "";
+
+  const start=$("startBtn");
+
+  if(start) {
+    start.onclick=()=>showStatus(
+      "Lobbyfasen är klar. Hjärter-motorn kopplas in i nästa leverans.",
+      "ok"
+    );
+  }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+$("createBtn").onclick=async()=>{
+  $("createBtn").disabled=true;
+
+  try {
+    const name=cleanName($("hostName").value);
+
+    if(!name) throw Error("Skriv ett visningsnamn först.");
+
+    await ensureGuest();
+
+    const {data,error}=await db.rpc(
+      "create_cardly_room",
+      {
+        p_display_name:name,
+        p_player_limit:Number($("playerCount").value)
+      }
+    );
+
+    if(error) throw error;
+
+    await enterRoom(data.room,data.member);
+
+    showStatus(
+      "Spelrummet är skapat. Dela länken med dina vänner.",
+      "ok"
+    );
+
+  } catch(e) {
+    showStatus(e.message||"Kunde inte skapa rum.","error");
+  } finally {
+    $("createBtn").disabled=false;
+  }
+};
+
+$("joinBtn").onclick=async()=>{
+  $("joinBtn").disabled=true;
+
+  try {
+    const name=cleanName($("joinName").value);
+    const code=$("roomCode").value.trim().toUpperCase();
+
+    if(!name||!code) {
+      throw Error("Fyll i namn och rumskod.");
+    }
+
+    await ensureGuest();
+
+    const {data,error}=await db.rpc(
+      "join_cardly_room",
+      {
+        p_code:code,
+        p_display_name:name
+      }
+    );
+
+    if(error) throw error;
+
+    await enterRoom(data.room,data.member);
+
+    showStatus("Du är med i rummet!","ok");
+
+  } catch(e) {
+    showStatus(e.message||"Kunde inte ansluta.","error");
+  } finally {
+    $("joinBtn").disabled=false;
+  }
+};
+
+$("copyBtn").onclick=async()=>{
+  const url=new URL(location.href);
+  url.searchParams.set("room",currentRoom.code);
+
+  await navigator.clipboard.writeText(url.toString());
+
+  showStatus("Inbjudningslänken är kopierad.","ok");
+};
+
+const params=new URLSearchParams(location.search);
+
+if(params.get("room")) {
+  $("roomCode").value=params.get("room");
+}
+</script>
+
+</body>
+</html>

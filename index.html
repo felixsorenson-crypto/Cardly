@@ -10,7 +10,7 @@
 
 <style>
 :root {
-  color-scheme: dark;
+  color-scheme:dark;
   --bg:#101116;
   --panel:#191b23;
   --panel2:#222530;
@@ -18,7 +18,6 @@
   --text:#f5f5f7;
   --muted:#9297a5;
   --accent:#9c83ff;
-  --accent2:#7658e8;
   --green:#70d6a0;
   --red:#ff7777;
 }
@@ -41,7 +40,7 @@ button:disabled { cursor:not-allowed; opacity:.4; }
 
 .app {
   width:100%;
-  max-width:760px;
+  max-width:900px;
   margin:auto;
   padding:22px 18px 60px;
 }
@@ -50,7 +49,7 @@ header {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:40px;
+  margin-bottom:35px;
 }
 
 .logo {
@@ -110,7 +109,7 @@ h2 {
 .subtitle {
   color:var(--muted);
   line-height:1.55;
-  margin:0 0 28px;
+  margin:0 0 25px;
   font-size:14px;
 }
 
@@ -161,6 +160,7 @@ input:focus { border-color:var(--accent); }
   color:#15111f;
   font-weight:750;
   margin-top:15px;
+  border:0;
 }
 
 .button:hover:not(:disabled) { background:#b09cff; }
@@ -171,14 +171,17 @@ input:focus { border-color:var(--accent); }
   color:var(--text);
 }
 
-.button.secondary:hover:not(:disabled) {
-  background:#2b2e3b;
-}
-
 .button.ghost {
   background:transparent;
   color:var(--muted);
   border:1px solid var(--border);
+}
+
+.button.small {
+  width:auto;
+  padding:9px 13px;
+  margin:0;
+  font-size:12px;
 }
 
 .message {
@@ -238,13 +241,6 @@ input:focus { border-color:var(--accent); }
 .game-card.available {
   border-color:#7259c4;
   background:linear-gradient(145deg,#29233d,#191b23);
-}
-
-.game-card.available:active { transform:scale(.98); }
-
-.game-card.selected {
-  border:2px solid var(--accent);
-  background:linear-gradient(145deg,#352b50,#191b23);
 }
 
 .game-card .emoji {
@@ -332,11 +328,24 @@ input:focus { border-color:var(--accent); }
   font-size:13px;
 }
 
+.avatar.ai {
+  background:#25372f;
+  color:#9be7ba;
+}
+
 .member-name { font-size:13px; font-weight:650; }
 
 .host-tag {
   color:#c2b2ff;
   background:#30294a;
+  border-radius:20px;
+  padding:5px 8px;
+  font-size:10px;
+}
+
+.ai-tag {
+  color:#9be7ba;
+  background:#20352b;
   border-radius:20px;
   padding:5px 8px;
   font-size:10px;
@@ -362,7 +371,6 @@ input:focus { border-color:var(--accent); }
 }
 
 .selected-game .emoji { font-size:28px; }
-
 .selected-game strong { font-size:14px; }
 
 .selected-game small {
@@ -388,9 +396,8 @@ input:focus { border-color:var(--accent); }
   padding:0;
   font-size:12px;
   margin-bottom:22px;
+  border:0;
 }
-
-.back:hover { color:white; }
 
 .hidden { display:none !important; }
 
@@ -401,12 +408,268 @@ footer {
   margin-top:45px;
 }
 
-@media(max-width:430px) {
-  .app { padding:18px 14px 45px; }
-  header { margin-bottom:34px; }
-  .panel { padding:18px; }
+/* GAME */
+
+.game-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.game-top h1 { font-size:30px; }
+
+.game-meta {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+}
+
+.score-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+  gap:8px;
+  margin-bottom:16px;
+}
+
+.score-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:11px;
+  min-width:0;
+}
+
+.score-card.current {
+  border-color:var(--accent);
+  background:#29233d;
+}
+
+.score-name {
+  font-size:11px;
+  font-weight:700;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.score-points {
+  font-size:20px;
+  font-weight:800;
+  margin-top:5px;
+}
+
+.score-round {
+  color:var(--muted);
+  font-size:10px;
+  margin-top:3px;
+}
+
+.table-area {
+  background:
+    radial-gradient(ellipse at center,#244b3d 0%,#17372e 60%,#122a25 100%);
+  border:5px solid #3c3028;
+  border-radius:24px;
+  min-height:290px;
+  padding:18px 12px;
+  margin-bottom:17px;
+  box-shadow:inset 0 0 25px #0005,0 8px 20px #0003;
+}
+
+.table-label {
+  color:#c1d9cb;
+  text-align:center;
+  font-size:11px;
+  opacity:.8;
+  margin-bottom:12px;
+}
+
+.table-players {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:5px;
+  margin-bottom:22px;
+}
+
+.table-player {
+  text-align:center;
+  color:#e7f2eb;
+  font-size:10px;
+  min-width:0;
+}
+
+.table-player strong {
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.table-player .count {
+  color:#b6d2c2;
+  margin-top:4px;
+}
+
+.table-player.active strong { color:#d5c7ff; }
+
+.table-player.active .player-marker {
+  color:#d5c7ff;
+}
+
+.player-marker {
+  font-size:10px;
+  margin-top:3px;
+  min-height:13px;
+}
+
+.trick-area {
+  min-height:120px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.empty-trick {
+  color:#b6d2c2;
+  font-size:12px;
+  opacity:.7;
+}
+
+.played-card {
+  width:55px;
+  height:76px;
+  background:#fff;
+  border-radius:8px;
+  color:#171923;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:6px;
+  box-shadow:0 3px 8px #0005;
+  font-weight:800;
+}
+
+.played-card.red { color:#d43e4b; }
+
+.played-card .rank { font-size:17px; }
+.played-card .suit { font-size:22px; text-align:right; }
+
+.played-by {
+  color:#d8e9df;
+  font-size:9px;
+  text-align:center;
+  margin-top:4px;
+}
+
+.hand-panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:15px 12px;
+  margin-bottom:15px;
+}
+
+.hand-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:13px;
+}
+
+.hand-header strong { font-size:14px; }
+.hand-header span { font-size:11px; color:var(--muted); }
+
+.hand {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:7px;
+}
+
+.hand-card {
+  width:54px;
+  height:77px;
+  border:2px solid #e6e6e6;
+  border-radius:8px;
+  background:#fff;
+  color:#171923;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:6px;
+  text-align:left;
+  box-shadow:0 3px 7px #0003;
+  flex-shrink:0;
+  position:relative;
+}
+
+.hand-card.red { color:#d43e4b; }
+
+.hand-card .rank { font-size:16px; font-weight:850; }
+.hand-card .suit { font-size:22px; text-align:right; }
+
+.hand-card.selected {
+  transform:translateY(-9px);
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px var(--accent);
+}
+
+.hand-card:disabled {
+  opacity:.55;
+}
+
+.game-controls {
+  display:flex;
+  gap:9px;
+}
+
+.game-controls .button { margin-top:0; }
+
+.turn-info {
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+  margin:10px 0;
+  min-height:18px;
+}
+
+.turn-info.good { color:var(--green); }
+
+.game-status {
+  text-align:center;
+  padding:12px;
+  background:#29233d;
+  border:1px solid #7259c4;
+  border-radius:12px;
+  font-size:12px;
+  margin-bottom:15px;
+  line-height:1.5;
+}
+
+.round-history {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  max-height:130px;
+  overflow:auto;
+}
+
+@media(max-width:500px) {
+  .app { padding:18px 12px 40px; }
+  header { margin-bottom:28px; }
+  .panel { padding:17px; }
   .grid { gap:9px; }
   .game-card { padding:13px; }
+  .table-area { min-height:260px; padding:15px 7px; }
+  .played-card { width:48px; height:69px; }
+  .hand-card { width:47px; height:69px; padding:5px; }
+  .hand-card .rank { font-size:14px; }
+  .hand-card .suit { font-size:19px; }
+  .score-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 </style>
 </head>
@@ -419,7 +682,6 @@ footer {
     <div class="logo">card<span>ly</span></div>
     <div class="tagline">Play together.</div>
   </div>
-
   <div class="status">
     <span class="dot"></span>
     <span id="connectionStatus">Ansluter</span>
@@ -428,16 +690,11 @@ footer {
 
 <div id="message" class="message"></div>
 
-
-<!-- =================================================
-     HOME
-================================================== -->
+<!-- HOME -->
 
 <section id="screenHome" class="screen active">
-
   <div class="eyebrow">Välkommen till Cardly</div>
   <h1>Spela tillsammans.</h1>
-
   <p class="subtitle">
     Skapa ett spelrum eller anslut till ett befintligt rum.
     Välj sedan vilket spel ni vill spela.
@@ -446,10 +703,8 @@ footer {
   <div class="panel">
     <h3>Skapa spelrum</h3>
     <p>Starta ett nytt rum och bjud in dina vänner.</p>
-
     <label for="createName">Ditt spelarnamn</label>
     <input id="createName" maxlength="20" placeholder="Ditt namn">
-
     <button class="button" id="createButton" onclick="createRoom()">
       Skapa spelrum
     </button>
@@ -460,107 +715,80 @@ footer {
   <div class="panel">
     <h3>Anslut till spelrum</h3>
     <p>Ange rumskoden du fått från spelledaren.</p>
-
     <label for="joinName">Ditt spelarnamn</label>
     <input id="joinName" maxlength="20" placeholder="Ditt namn">
-
     <label for="joinCode">Rumskod</label>
     <input id="joinCode" maxlength="6" placeholder="ABC123"
       style="text-transform:uppercase;letter-spacing:3px">
-
     <button class="button secondary" id="joinButton" onclick="joinRoom()">
       Anslut till rum
     </button>
   </div>
-
 </section>
 
-
-<!-- =================================================
-     GAME SELECTION
-================================================== -->
+<!-- GAME SELECTION -->
 
 <section id="screenGames" class="screen">
-
   <div class="eyebrow">Spelval</div>
   <h1>Välj spel.</h1>
-
   <p class="subtitle">
     Som spelledare väljer du vilket spel ni ska spela.
     Övriga spelare väntar i lobbyn.
   </p>
 
   <div id="hostGameSelection">
-
     <div class="grid">
-
-      <button class="game-card available"
-        onclick="selectGame('hearts')">
+      <button class="game-card available" onclick="selectGame('hearts')">
         <span class="emoji">♥️</span>
         <strong>Hjärter</strong>
         <small>4–5 spelare · Strategi</small>
       </button>
-
       <button class="game-card" disabled>
         <span class="soon">Kommer snart</span>
         <span class="emoji">♠️</span>
         <strong>Plump</strong>
         <small>Budgivning och stick</small>
       </button>
-
       <button class="game-card" disabled>
         <span class="soon">Kommer snart</span>
         <span class="emoji">🃏</span>
         <strong>Chicago</strong>
         <small>Poäng och pokerhänder</small>
       </button>
-
       <button class="game-card" disabled>
         <span class="soon">Kommer snart</span>
         <span class="emoji">♦️</span>
         <strong>Vändtia</strong>
         <small>Kortspel för flera</small>
       </button>
-
       <button class="game-card" disabled>
         <span class="soon">Kommer snart</span>
         <span class="emoji">♣️</span>
         <strong>Whist</strong>
         <small>Traditionellt stickspel</small>
       </button>
-
       <button class="game-card" disabled>
         <span class="soon">Kommer snart</span>
         <span class="emoji">🎴</span>
         <strong>Finns i sjön</strong>
         <small>Klassiskt kortspel</small>
       </button>
-
     </div>
-
   </div>
 
   <div id="nonHostGameMessage" class="panel hidden">
     <h3>Väntar på spelledaren</h3>
-    <p>
-      Spelledaren väljer vilket spel ni ska spela.
-      Du kan se vilket spel som valts i spellobbyn.
-    </p>
+    <p>Spelledaren väljer vilket spel ni ska spela.</p>
   </div>
 
   <button class="button secondary" onclick="showLobby()">
     Till spellobbyn
   </button>
-
 </section>
 
-
-<!-- =================================================
-     LOBBY
-================================================== -->
+<!-- LOBBY -->
 
 <section id="screenLobby" class="screen">
-
   <div class="eyebrow">Spellobby</div>
 
   <div class="room-header">
@@ -570,7 +798,6 @@ footer {
         Bjud in vänner och välj ett spel.
       </p>
     </div>
-
     <div class="room-code">
       <small>RUMSKOD</small>
       <strong id="lobbyCode">------</strong>
@@ -587,20 +814,23 @@ footer {
 
   <div id="noGamePanel" class="panel">
     <h3>Inget spel valt ännu</h3>
-    <p>
-      Spelledaren behöver välja ett spel innan ni kan börja.
-    </p>
+    <p>Spelledaren behöver välja ett spel innan ni kan börja.</p>
   </div>
 
   <div class="panel">
-
     <div class="seat-info">
       <span>Spelare i rummet</span>
       <span id="memberCount">0 spelare</span>
     </div>
-
     <div id="memberList"></div>
+  </div>
 
+  <div id="aiControls" class="panel hidden">
+    <h3>AI-spelare</h3>
+    <p>Lägg till datorstyrda spelare för att fylla platserna.</p>
+    <button id="addAIButton" class="button secondary" onclick="addAI()">
+      + Lägg till AI
+    </button>
   </div>
 
   <button class="button secondary" onclick="copyInvite()">
@@ -618,40 +848,80 @@ footer {
   </button>
 
   <div id="startInfo" class="info-line"></div>
-
 </section>
 
-
-<!-- =================================================
-     GAME PLACEHOLDER
-================================================== -->
+<!-- GAME -->
 
 <section id="screenGame" class="screen">
-
-  <div class="eyebrow">Cardly · Hjärter</div>
-  <h1>Spelet förbereds.</h1>
-
-  <p class="subtitle">
-    Spelmotorn kopplas in i nästa utvecklingssteg.
-  </p>
-
-  <div class="panel">
-    <h3>Hjärter</h3>
-    <p>
-      Nästa steg är kortutdelning, kortbyte, spelordning,
-      stickhantering och poängräkning.
-    </p>
+  <div class="game-top">
+    <div>
+      <div class="eyebrow">Cardly · Hjärter</div>
+      <h1>Hjärter</h1>
+      <div class="game-meta" id="gameMeta">Runda 1</div>
+    </div>
+    <button class="button ghost small" onclick="showGameInfo()">
+      Regler
+    </button>
   </div>
 
+  <div id="gameStatus" class="game-status">
+    Hämtar spelet...
+  </div>
+
+  <div id="scoreGrid" class="score-grid"></div>
+
+  <div class="table-area">
+    <div class="table-label">SPELBORDET</div>
+    <div id="tablePlayers" class="table-players"></div>
+    <div id="trickArea" class="trick-area">
+      <span class="empty-trick">Inga kort på bordet</span>
+    </div>
+  </div>
+
+  <div class="hand-panel">
+    <div class="hand-header">
+      <strong>Din hand</strong>
+      <span id="handCount">0 kort</span>
+    </div>
+    <div id="hand" class="hand"></div>
+    <div id="turnInfo" class="turn-info"></div>
+
+    <div id="passControls" class="game-controls hidden">
+      <button id="passButton" class="button" onclick="submitPass()">
+        Byt valda kort
+      </button>
+    </div>
+
+    <div id="playControls" class="game-controls hidden">
+      <button id="playButton" class="button" onclick="playSelectedCard()">
+        Spela valt kort
+      </button>
+    </div>
+  </div>
+
+  <div id="roundFinishedPanel" class="panel hidden">
+    <h3 id="roundFinishedTitle">Rundan är klar</h3>
+    <p id="roundFinishedText"></p>
+    <button id="nextRoundButton" class="button" onclick="nextRound()">
+      Nästa runda
+    </button>
+  </div>
+
+  <div id="gameFinishedPanel" class="panel hidden">
+    <h3>Spelet är slut!</h3>
+    <p id="gameFinishedText"></p>
+  </div>
+
+  <div class="panel">
+    <h3>Spelhistorik</h3>
+    <div id="history" class="round-history">Inga stick ännu.</div>
+  </div>
 </section>
 
 <footer>CARDLY · PLAY TOGETHER</footer>
-
 </div>
 
-
 <script>
-
 // =====================================================
 // SUPABASE
 // =====================================================
@@ -667,7 +937,6 @@ const db = window.supabase.createClient(
   SUPABASE_PUBLISHABLE_KEY
 );
 
-
 // =====================================================
 // STATE
 // =====================================================
@@ -676,8 +945,18 @@ let currentUser = null;
 let currentRoom = null;
 let currentMember = null;
 let currentMembers = [];
+let currentAI = [];
+let currentGameState = null;
+let currentGameVersion = null;
+
 let realtimeChannel = null;
 let refreshTimer = null;
+let gamePollTimer = null;
+let lobbyPollTimer = null;
+
+let selectedCards = [];
+let selectedCard = null;
+let busy = false;
 
 const games = {
   hearts: {
@@ -686,7 +965,6 @@ const games = {
     description: "4–5 spelare · Strategi"
   }
 };
-
 
 // =====================================================
 // HELPERS
@@ -724,6 +1002,48 @@ function isHost() {
   );
 }
 
+function totalPlayers() {
+  return currentMembers.length + currentAI.length;
+}
+
+function stopGamePolling() {
+  if (gamePollTimer) clearInterval(gamePollTimer);
+  gamePollTimer = null;
+}
+
+function stopLobbyPolling() {
+  if (lobbyPollTimer) clearInterval(lobbyPollTimer);
+  lobbyPollTimer = null;
+}
+
+function startLobbyPolling() {
+  stopLobbyPolling();
+
+  lobbyPollTimer = setInterval(async () => {
+    if (!currentRoom || currentRoom.status !== "waiting") return;
+
+    try {
+      await refreshRoom();
+    } catch (error) {
+      console.error("Lobby refresh:", error);
+    }
+  }, 3000);
+}
+
+function startGamePolling() {
+  stopGamePolling();
+
+  gamePollTimer = setInterval(async () => {
+    if (!currentRoom || currentRoom.status !== "playing") return;
+
+    try {
+      await getGameState();
+    } catch (error) {
+      console.error("Game refresh:", error);
+    }
+  }, 1800);
+}
+
 function showLobby() {
   if (!currentRoom) return;
 
@@ -748,6 +1068,49 @@ function renderGameSelection() {
   $("nonHostGameMessage").classList.toggle("hidden", isHost());
 }
 
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+// =====================================================
+// EDGE FUNCTION
+// =====================================================
+
+async function gameAction(action, extra = {}) {
+  const { data, error } = await db.functions.invoke(
+    "cardly-game",
+    {
+      body: {
+        action,
+        room_id: currentRoom.id,
+        ...extra
+      }
+    }
+  );
+
+  if (error) {
+    let details = error.message || "Okänt funktionsfel.";
+
+    if (error.context) {
+      try {
+        const body = await error.context.json();
+        if (body.error) details = body.error;
+      } catch {}
+    }
+
+    throw new Error(details);
+  }
+
+  if (data?.error) throw new Error(data.error);
+
+  return data;
+}
 
 // =====================================================
 // AUTHENTICATION
@@ -756,16 +1119,13 @@ function renderGameSelection() {
 async function initialize() {
   try {
     const { data, error } = await db.auth.getSession();
-
     if (error) throw error;
 
     if (data.session) {
       currentUser = data.session.user;
     } else {
       const result = await db.auth.signInAnonymously();
-
       if (result.error) throw result.error;
-
       currentUser = result.data.user;
     }
 
@@ -783,7 +1143,6 @@ async function initialize() {
     showMessage("Kunde inte ansluta: " + error.message);
   }
 }
-
 
 // =====================================================
 // CREATE ROOM
@@ -804,9 +1163,7 @@ async function createRoom() {
   try {
     const { data, error } = await db.rpc(
       "create_cardly_room",
-      {
-        p_display_name: displayName
-      }
+      { p_display_name: displayName }
     );
 
     if (error) throw error;
@@ -822,7 +1179,6 @@ async function createRoom() {
     $("createButton").disabled = false;
   }
 }
-
 
 // =====================================================
 // JOIN ROOM
@@ -869,7 +1225,6 @@ async function joinRoom() {
   }
 }
 
-
 // =====================================================
 // ENTER ROOM
 // =====================================================
@@ -882,15 +1237,19 @@ async function enterRoom() {
   );
 
   await refreshRoom();
-
   subscribeToRoom();
 
-  showLobby();
+  if (currentRoom.status === "playing") {
+    await getGameState();
+    startGamePolling();
+  } else {
+    showLobby();
+    startLobbyPolling();
+  }
 }
 
-
 // =====================================================
-// REFRESH DATA
+// REFRESH ROOM
 // =====================================================
 
 async function refreshRoom() {
@@ -906,24 +1265,44 @@ async function refreshRoom() {
 
   currentRoom = room;
 
-  const { data: members, error: memberError } = await db
+  const { data: member, error: myMemberError } = await db
     .from("room_members")
     .select("*")
     .eq("room_id", currentRoom.id)
-    .order("joined_at");
+    .eq("user_id", currentUser.id)
+    .single();
 
-  if (memberError) throw memberError;
+  if (myMemberError) throw myMemberError;
 
-  currentMembers = members || [];
+  currentMember = member;
+
+  const lobby = await gameAction("get_lobby");
+
+  currentMembers = lobby.humans || [];
+  currentAI = lobby.ai_players || [];
 
   renderLobby();
   renderGameSelection();
 
   if (currentRoom.status === "playing") {
-    showScreen("screenGame");
+    stopLobbyPolling();
+
+    if ($("screenGame").classList.contains("active")) {
+      return;
+    }
+
+    await getGameState();
+    startGamePolling();
+
+  } else if (currentRoom.status === "finished") {
+    stopLobbyPolling();
+    stopGamePolling();
+  } else {
+    if (!$("screenGame").classList.contains("active")) {
+      showScreen("screenLobby");
+    }
   }
 }
-
 
 // =====================================================
 // REALTIME
@@ -974,9 +1353,8 @@ function scheduleRefresh() {
   }, 250);
 }
 
-
 // =====================================================
-// RENDER LOBBY
+// LOBBY RENDERING
 // =====================================================
 
 function renderLobby() {
@@ -984,7 +1362,7 @@ function renderLobby() {
 
   $("lobbyCode").textContent = currentRoom.code;
   $("memberCount").textContent =
-    currentMembers.length + " spelare";
+    totalPlayers() + " spelare";
 
   const list = $("memberList");
   list.innerHTML = "";
@@ -1007,16 +1385,55 @@ function renderLobby() {
 
     left.appendChild(avatar);
     left.appendChild(name);
-
     row.appendChild(left);
 
-    if (member.is_host) {
+    if (member.user_id === currentRoom.host_user_id) {
       const tag = document.createElement("span");
       tag.className = "host-tag";
       tag.textContent = "Spelledare";
       row.appendChild(tag);
     }
 
+    list.appendChild(row);
+  });
+
+  currentAI.forEach(bot => {
+    const row = document.createElement("div");
+    row.className = "member";
+
+    const left = document.createElement("div");
+    left.className = "member-left";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar ai";
+    avatar.textContent = "AI";
+
+    const name = document.createElement("div");
+    name.className = "member-name";
+    name.textContent = bot.display_name;
+
+    left.appendChild(avatar);
+    left.appendChild(name);
+    row.appendChild(left);
+
+    const right = document.createElement("div");
+
+    const tag = document.createElement("span");
+    tag.className = "ai-tag";
+    tag.textContent = "Dator";
+
+    right.appendChild(tag);
+
+    if (isHost() && currentRoom.status === "waiting") {
+      const remove = document.createElement("button");
+      remove.className = "button ghost small";
+      remove.style.marginLeft = "7px";
+      remove.textContent = "Ta bort";
+      remove.onclick = () => removeAI(bot.id);
+      right.appendChild(remove);
+    }
+
+    row.appendChild(right);
     list.appendChild(row);
   });
 
@@ -1033,6 +1450,12 @@ function renderLobby() {
   }
 
   $("chooseGameButton").classList.toggle("hidden", !isHost());
+  $("aiControls").classList.toggle(
+    "hidden",
+    !isHost() || currentRoom.status !== "waiting"
+  );
+
+  $("addAIButton").disabled = totalPlayers() >= 5;
 
   const startButton = $("startButton");
   const startInfo = $("startInfo");
@@ -1044,7 +1467,6 @@ function renderLobby() {
     startInfo.textContent = game
       ? "Väntar på att spelledaren startar spelet."
       : "Väntar på att spelledaren väljer ett spel.";
-
     return;
   }
 
@@ -1056,7 +1478,7 @@ function renderLobby() {
   startButton.classList.remove("hidden");
 
   if (selected === "hearts") {
-    const count = currentMembers.length;
+    const count = totalPlayers();
 
     if (count < 4) {
       startButton.disabled = true;
@@ -1076,12 +1498,42 @@ function renderLobby() {
       startButton.textContent = "För många spelare";
       startInfo.classList.add("bad");
       startInfo.textContent =
-        "Hjärter tillåter högst 5 spelare. " +
-        "Ni behöver minska antalet till 5.";
+        "Hjärter tillåter högst 5 spelare.";
     }
   }
 }
 
+// =====================================================
+// AI MANAGEMENT
+// =====================================================
+
+async function addAI() {
+  if (!isHost()) return;
+
+  $("addAIButton").disabled = true;
+
+  try {
+    await gameAction("add_ai");
+    await refreshRoom();
+    showMessage("AI-spelare tillagd.", true);
+  } catch (error) {
+    showMessage("Kunde inte lägga till AI: " + error.message);
+  } finally {
+    $("addAIButton").disabled = false;
+  }
+}
+
+async function removeAI(aiId) {
+  if (!isHost()) return;
+
+  try {
+    await gameAction("remove_ai", { ai_id: aiId });
+    await refreshRoom();
+    showMessage("AI-spelare borttagen.", true);
+  } catch (error) {
+    showMessage("Kunde inte ta bort AI: " + error.message);
+  }
+}
 
 // =====================================================
 // SELECT GAME
@@ -1117,7 +1569,6 @@ async function selectGame(gameKey) {
   }
 }
 
-
 // =====================================================
 // COPY INVITATION
 // =====================================================
@@ -1141,7 +1592,6 @@ async function copyInvite() {
   }
 }
 
-
 // =====================================================
 // START GAME
 // =====================================================
@@ -1156,19 +1606,17 @@ async function startGame() {
   button.disabled = true;
 
   try {
-    const { data, error } = await db.rpc(
-      "start_cardly_game",
-      {
-        p_room_id: currentRoom.id
-      }
-    );
+    const result = await gameAction("start");
 
-    if (error) throw error;
+    stopLobbyPolling();
 
-    currentRoom = data.room;
+    currentGameState = result.state;
+    currentGameVersion = result.version ?? null;
 
-    // Placeholder until the Hearts game engine is implemented.
     showScreen("screenGame");
+    renderGame();
+
+    startGamePolling();
 
   } catch (error) {
     showMessage("Kunde inte starta spelet: " + error.message);
@@ -1178,13 +1626,502 @@ async function startGame() {
   }
 }
 
+// =====================================================
+// GET GAME STATE
+// =====================================================
+
+async function getGameState() {
+  if (!currentRoom || busy) return;
+
+  try {
+    const result = await gameAction("get_state");
+
+    currentGameState = result.state;
+    currentGameVersion = result.version;
+
+    renderGame();
+
+    if (
+      currentGameState.phase === "finished" ||
+      currentGameState.phase === "round_finished"
+    ) {
+      stopGamePolling();
+    }
+
+  } catch (error) {
+    console.error("Could not load game state:", error);
+  }
+}
+
+// =====================================================
+// GAME RENDERING
+// =====================================================
+
+function cardSymbol(card) {
+  const suits = {
+    C:"♣",
+    D:"♦",
+    S:"♠",
+    H:"♥"
+  };
+
+  return suits[card[0]] || "?";
+}
+
+function cardLabel(card) {
+  const rank = Number(card.slice(1));
+
+  const ranks = {
+    11:"J",
+    12:"Q",
+    13:"K",
+    14:"A"
+  };
+
+  return ranks[rank] || String(rank);
+}
+
+function isRedCard(card) {
+  return card[0] === "H" || card[0] === "D";
+}
+
+function playerName(seat) {
+  const player = currentGameState?.players?.find(
+    p => p.seat === seat
+  );
+
+  return player ? player.name : "Spelare";
+}
+
+function renderGame() {
+  const state = currentGameState;
+  if (!state) return;
+
+  $("gameMeta").textContent =
+    "Runda " + state.roundNumber +
+    " · Stick " + Math.min(state.trickNumber, 13);
+
+  renderScores();
+  renderTable();
+  renderHand();
+  renderGameStatus();
+  renderHistory();
+
+  $("roundFinishedPanel").classList.toggle(
+    "hidden",
+    state.phase !== "round_finished"
+  );
+
+  $("gameFinishedPanel").classList.toggle(
+    "hidden",
+    state.phase !== "finished"
+  );
+
+  if (state.phase === "round_finished") {
+    $("roundFinishedTitle").textContent =
+      "Runda " + state.roundNumber + " är klar";
+
+    $("roundFinishedText").textContent =
+      "Poängen har räknats. Spelledaren kan starta nästa runda.";
+
+    $("nextRoundButton").classList.toggle("hidden", !isHost());
+  }
+
+  if (state.phase === "finished") {
+    const winner = [...state.players].sort(
+      (a, b) => a.score - b.score
+    )[0];
+
+    $("gameFinishedText").textContent =
+      "Vinnare: " + winner.name +
+      " med " + winner.score + " poäng.";
+  }
+}
+
+function renderScores() {
+  const state = currentGameState;
+  const grid = $("scoreGrid");
+  grid.innerHTML = "";
+
+  state.players.forEach(player => {
+    const card = document.createElement("div");
+    card.className = "score-card";
+
+    if (player.seat === state.currentTurnSeat) {
+      card.classList.add("current");
+    }
+
+    const name = document.createElement("div");
+    name.className = "score-name";
+    name.textContent = player.name;
+
+    const score = document.createElement("div");
+    score.className = "score-points";
+    score.textContent = player.score;
+
+    const round = document.createElement("div");
+    round.className = "score-round";
+    round.textContent = "+" + player.roundScore + " denna runda";
+
+    card.append(name, score, round);
+    grid.appendChild(card);
+  });
+}
+
+function renderTable() {
+  const state = currentGameState;
+
+  const players = $("tablePlayers");
+  players.innerHTML = "";
+
+  state.players.forEach(player => {
+    const item = document.createElement("div");
+    item.className = "table-player";
+
+    if (
+      state.phase === "playing" &&
+      player.seat === state.currentTurnSeat
+    ) {
+      item.classList.add("active");
+    }
+
+    const name = document.createElement("strong");
+    name.textContent = player.name;
+
+    const count = document.createElement("div");
+    count.className = "count";
+    count.textContent = player.cardCount + " kort";
+
+    const marker = document.createElement("div");
+    marker.className = "player-marker";
+
+    if (
+      state.phase === "playing" &&
+      player.seat === state.currentTurnSeat
+    ) {
+      marker.textContent = "●";
+    }
+
+    item.append(name, count, marker);
+    players.appendChild(item);
+  });
+
+  const area = $("trickArea");
+  area.innerHTML = "";
+
+  if (!state.trick.length) {
+    const empty = document.createElement("span");
+    empty.className = "empty-trick";
+    empty.textContent = "Inga kort på bordet";
+    area.appendChild(empty);
+    return;
+  }
+
+  state.trick.forEach(item => {
+    const wrapper = document.createElement("div");
+
+    const card = document.createElement("div");
+    card.className =
+      "played-card" + (isRedCard(item.card) ? " red" : "");
+
+    const rank = document.createElement("div");
+    rank.className = "rank";
+    rank.textContent = cardLabel(item.card);
+
+    const suit = document.createElement("div");
+    suit.className = "suit";
+    suit.textContent = cardSymbol(item.card);
+
+    card.append(rank, suit);
+
+    const by = document.createElement("div");
+    by.className = "played-by";
+    by.textContent = playerName(item.seat);
+
+    wrapper.append(card, by);
+    area.appendChild(wrapper);
+  });
+}
+
+function renderHand() {
+  const state = currentGameState;
+  const hand = $("hand");
+
+  hand.innerHTML = "";
+
+  const cards = [...(state.ownHand || [])].sort((a, b) => {
+    const order = {C:0,D:1,S:2,H:3};
+    return order[a[0]] - order[b[0]] ||
+      Number(a.slice(1)) - Number(b.slice(1));
+  });
+
+  $("handCount").textContent = cards.length + " kort";
+
+  const passing = state.phase === "passing";
+  const playing = state.phase === "playing";
+
+  if (!passing && !playing) {
+    $("passControls").classList.add("hidden");
+    $("playControls").classList.add("hidden");
+    return;
+  }
+
+  const ownTurn =
+    playing && state.currentTurnSeat === state.ownSeat;
+
+  $("passControls").classList.toggle("hidden", !passing);
+  $("playControls").classList.toggle("hidden", !playing);
+
+  if (passing && state.passed) {
+    $("turnInfo").textContent =
+      "Du har valt dina kort. Väntar på övriga spelare.";
+    $("passButton").disabled = true;
+  } else if (passing) {
+    $("turnInfo").textContent =
+      "Välj " + state.passCount + " kort att skicka vidare.";
+    $("passButton").disabled =
+      selectedCards.length !== state.passCount || busy;
+  } else if (ownTurn) {
+    $("turnInfo").textContent = "Det är din tur!";
+    $("turnInfo").classList.add("good");
+    $("playButton").disabled = !selectedCard || busy;
+  } else {
+    $("turnInfo").textContent =
+      "Väntar på " + playerName(state.currentTurnSeat) + ".";
+    $("playButton").disabled = true;
+  }
+
+  cards.forEach(cardValue => {
+    const button = document.createElement("button");
+    button.className =
+      "hand-card" + (isRedCard(cardValue) ? " red" : "");
+
+    const selected = passing
+      ? selectedCards.includes(cardValue)
+      : selectedCard === cardValue;
+
+    if (selected) button.classList.add("selected");
+
+    const rank = document.createElement("div");
+    rank.className = "rank";
+    rank.textContent = cardLabel(cardValue);
+
+    const suit = document.createElement("div");
+    suit.className = "suit";
+    suit.textContent = cardSymbol(cardValue);
+
+    button.append(rank, suit);
+
+    const isStarter =
+      state.firstTrick &&
+      cardValue === (state.players.length === 4 ? "C2" : "C3");
+
+    if (passing && (state.passed || isStarter || busy)) {
+      button.disabled = true;
+    }
+
+    if (playing && (!ownTurn || busy)) {
+      button.disabled = true;
+    }
+
+    button.onclick = () => {
+      if (passing) {
+        togglePassCard(cardValue);
+      } else if (playing) {
+        selectedCard = selectedCard === cardValue
+          ? null
+          : cardValue;
+        renderGame();
+      }
+    };
+
+    hand.appendChild(button);
+  });
+}
+
+function renderGameStatus() {
+  const state = currentGameState;
+  const status = $("gameStatus");
+
+  if (state.phase === "passing") {
+    status.textContent = state.passed
+      ? "Du har skickat dina kort. Väntar på de andra spelarna."
+      : "Kortbyte: välj " + state.passCount +
+        " kort att skicka " + state.passDirection + ".";
+  } else if (state.phase === "playing") {
+    if (state.currentTurnSeat === state.ownSeat) {
+      status.textContent = "Din tur – välj ett kort att spela.";
+    } else {
+      status.textContent =
+        "Väntar på " + playerName(state.currentTurnSeat) + ".";
+    }
+  } else if (state.phase === "round_finished") {
+    status.textContent = "Rundan är färdig.";
+  } else if (state.phase === "finished") {
+    status.textContent = "Spelet är avslutat.";
+  }
+}
+
+function renderHistory() {
+  const state = currentGameState;
+  const history = $("history");
+
+  if (!state.history || !state.history.length) {
+    history.textContent = "Inga stick ännu.";
+    return;
+  }
+
+  history.innerHTML = "";
+
+  [...state.history].reverse().forEach((trick, index) => {
+    const row = document.createElement("div");
+
+    row.textContent =
+      "Stick " + (state.history.length - index) +
+      ": " + playerName(trick.winner) +
+      " vann · " +
+      trick.cards.map(card => cardLabel(card) + cardSymbol(card)).join(" ");
+
+    history.appendChild(row);
+  });
+}
+
+// =====================================================
+// CARD SELECTION
+// =====================================================
+
+function togglePassCard(card) {
+  if (busy || currentGameState?.passed) return;
+
+  const max = currentGameState.passCount;
+
+  if (selectedCards.includes(card)) {
+    selectedCards = selectedCards.filter(item => item !== card);
+  } else {
+    if (selectedCards.length >= max) {
+      showMessage("Du kan bara välja " + max + " kort.");
+      return;
+    }
+
+    selectedCards.push(card);
+  }
+
+  renderGame();
+}
+
+// =====================================================
+// SUBMIT PASS
+// =====================================================
+
+async function submitPass() {
+  if (busy) return;
+
+  const state = currentGameState;
+
+  if (selectedCards.length !== state.passCount) {
+    showMessage("Välj exakt " + state.passCount + " kort.");
+    return;
+  }
+
+  busy = true;
+  $("passButton").disabled = true;
+
+  try {
+    const result = await gameAction("pass", {
+      cards: [...selectedCards]
+    });
+
+    currentGameState = result.state;
+    selectedCards = [];
+
+    renderGame();
+
+  } catch (error) {
+    showMessage("Kunde inte byta kort: " + error.message);
+  } finally {
+    busy = false;
+    renderGame();
+  }
+}
+
+// =====================================================
+// PLAY CARD
+// =====================================================
+
+async function playSelectedCard() {
+  if (busy || !selectedCard) return;
+
+  busy = true;
+  $("playButton").disabled = true;
+
+  try {
+    const result = await gameAction("play", {
+      card: selectedCard
+    });
+
+    currentGameState = result.state;
+    selectedCard = null;
+
+    renderGame();
+
+  } catch (error) {
+    showMessage("Kunde inte spela kortet: " + error.message);
+  } finally {
+    busy = false;
+    renderGame();
+  }
+}
+
+// =====================================================
+// NEXT ROUND
+// =====================================================
+
+async function nextRound() {
+  if (!isHost() || busy) return;
+
+  busy = true;
+  $("nextRoundButton").disabled = true;
+
+  try {
+    const result = await gameAction("next_round");
+
+    currentGameState = result.state;
+    selectedCards = [];
+    selectedCard = null;
+
+    renderGame();
+    startGamePolling();
+
+  } catch (error) {
+    showMessage("Kunde inte starta nästa runda: " + error.message);
+  } finally {
+    busy = false;
+    $("nextRoundButton").disabled = false;
+    renderGame();
+  }
+}
+
+// =====================================================
+// GAME INFO
+// =====================================================
+
+function showGameInfo() {
+  showMessage(
+    "Hjärter:\n" +
+    "• Varje hjärter ger 1 poäng.\n" +
+    "• Spader dam ger 13 poäng.\n" +
+    "• Den som tar alla poäng får 0, övriga får 26.\n" +
+    "• Först till 100 poäng avslutar spelet.\n" +
+    "• Fyra spelare: 3 kort byts.\n" +
+    "• Fem spelare: 2 kort byts."
+  );
+}
 
 // =====================================================
 // INITIALIZE
 // =====================================================
 
 initialize();
-
 </script>
 </body>
 </html>
